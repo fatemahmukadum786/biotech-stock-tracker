@@ -65,52 +65,76 @@ textarea{width:100%;min-height:260px;padding:12px;border-radius:8px;border:1px s
 .tells td:first-child{font-weight:700}.tells td{font-size:14px}
 .reg{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:12px}.reg li{margin:4px 0}.reg ul{margin:0;padding-left:18px}
 .empty{color:var(--mute);padding:12px 0}
-.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
 .scroll{overflow-x:auto}
+.hdr{padding-bottom:12px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto}
+.nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;text-decoration:none;font-weight:500;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.nav a[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}.nav a:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.status{margin:0}
+.per{margin:22px 0 6px;font-size:15px;color:var(--mute);font-weight:500;border-bottom:1px solid var(--line);padding-bottom:4px}
+.ci{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ci .tkb{font-weight:700;background:none;border:0;padding:0;min-height:0;text-align:left;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
+.ci.pd{background:light-dark(#fff4ee,#2a1d16);padding-inline:8px;border-radius:6px}
 footer{font-size:13px;color:var(--mute)}
-@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+#det{scroll-margin-top:50px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.scale .pt{transition:left .5s ease}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
+<header class="band hdr"><div class="wrap">
+  <h1>Biotech pitch tracker</h1>
+  <p class="sub">Your watchlist with prices, trial science and hedge fund positions. Pin a stock to keep it first, and keep your own notes on each one.</p>
+</div></header>
+<nav class="nav" aria-label="Sections"><div class="wrap" role="tablist">
+  <a href="#stocks" role="tab" data-v="stocks">Stocks</a><a href="#funds" role="tab" data-v="funds">Funds</a><a href="#catalysts" role="tab" data-v="catalysts">Catalysts</a>
+</div></nav>
+
+<main>
+<div data-view="stocks">
 <section class="band"><div class="wrap">
   <div class="top">
-    <div><h1>Biotech pitch tracker</h1>
-      <p class="sub">Your watchlist with prices, trial science and hedge fund positions. Pin a stock to keep it first, and keep your own notes on each one.</p></div>
+    <p class="status" id="status">Loading data…</p>
     <form class="add" id="addf" aria-label="Add a stock">
       <input id="addt" placeholder="Ticker" maxlength="8" required aria-label="Ticker">
       <input id="addn" placeholder="Company name" maxlength="60" required aria-label="Company name">
       <button class="pri">Add stock</button>
     </form>
   </div>
-  <p class="status" id="status">Loading data…</p>
   <div class="filt" id="filt" role="group" aria-label="Filter by sector"></div>
   <div class="grid" id="grid"></div>
 </div></section>
-
 <section class="band det" id="det"><div class="wrap" id="detw"></div></section>
+</div>
 
+<div data-view="funds" hidden>
 <section class="band"><div class="wrap">
+  <div class="top" style="align-items:center"><h2 style="margin:0">Fund holdings, Q3 2026 13F</h2>
+    <div class="row" style="margin:0"><select id="fsel" aria-label="Fund"></select><select id="fflt" aria-label="Filter">
+      <option value="all">Top by value</option><option value="new">New positions</option><option value="add">Added to</option><option value="cut">Cut</option><option value="exit">Exited</option><option value="opt">Puts and calls</option></select></div></div>
+  <p class="sm" id="fnote"></p>
+  <div class="scroll"><table class="stack" id="ftab"></table></div>
+</div></section>
+<section class="band det"><div class="wrap">
   <h2>Takeover tells</h2>
   <p class="sub" style="margin:0 0 14px">Three things that often come before a biotech takeout: specialist funds building stakes in small and mid caps, 5%+ holders filing a 13D (active intent) instead of a passive 13G, and option positions or unusual option volume. None of these predicts a deal by itself.</p>
   <div class="scroll"><table class="stack tells" id="tells"></table></div>
-  <h3 style="margin-top:28px">Specialist fund moves across their whole book (RTW, Commodore, Q3 2026)</h3>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Specialist fund moves across their whole book</h2>
   <p class="sm" id="snote"></p>
   <div class="scroll"><table class="stack" id="smoves"></table></div>
 </div></section>
+</div>
 
+<div data-view="catalysts" hidden>
 <section class="band"><div class="wrap">
-  <div class="two">
-    <div>
-      <div class="top" style="align-items:center"><h2 style="margin:0">Fund holdings, Q3 2026 13F</h2>
-        <div class="row" style="margin:0"><select id="fsel" aria-label="Fund"></select><select id="fflt" aria-label="Filter">
-          <option value="all">Top by value</option><option value="new">New positions</option><option value="add">Added to</option><option value="cut">Cut</option><option value="exit">Exited</option><option value="opt">Puts and calls</option></select></div></div>
-      <p class="sm" id="fnote"></p>
-      <div class="scroll"><table class="stack" id="ftab"></table></div>
-    </div>
-    <div><h2>Upcoming catalysts and PDUFA dates</h2><ol class="cal" id="cal"></ol></div>
-  </div>
+  <div class="top" style="align-items:center"><h2 style="margin:0">Upcoming catalysts and PDUFA dates</h2>
+    <div class="row" style="margin:0"><select id="csel" aria-label="Stock"><option value="">All stocks</option></select><select id="ctyp" aria-label="Type"><option value="">All catalysts</option><option value="pdufa">PDUFA dates only</option></select></div></div>
+  <div id="cal"></div>
 </div></section>
+</div>
+</main>
 <footer class="band"><div class="wrap" id="foot">Prices are delayed snapshots, not live quotes. 13F filings show positions at quarter end and are filed up to 45 days later. Not investment advice.</div></footer>
 
 <script>
@@ -252,13 +276,20 @@ function renderFunds(){
 }
 
 function renderCal(){
-  const items=[];for(const c of Object.values(trials)){for(const r of c.regulatory||[])if(r.status==='upcoming')items.push({t:c.ticker,drug:r.drug,event:(r.status==='upcoming'?'':'')+r.event,timing:r.date,pd:r.status==='upcoming',exact:r.exact,guess:r.guess});
+  const items=[];for(const c of Object.values(trials)){for(const r of c.regulatory||[])if(r.status==='upcoming')items.push({t:c.ticker,drug:r.drug,event:r.event,timing:r.date,pd:true,exact:r.exact,guess:r.guess});
     for(const p of c.programs)for(const x of p.next_catalysts||[])if(!/^PDUFA/.test(x.event))items.push({t:c.ticker,drug:p.drug,...x})}
   const key=s=>{const m=String(s).match(/(\d{4})-(\d{2})(?:-(\d{2}))?/);if(m)return +m[1]+(+m[2]-1)/12+ (m[3]?+m[3]:15)/365;const q=String(s).match(/(20\d\d)-Q(\d)/);if(q)return +q[1]+(q[2]-1)/4+.1;const q2=String(s).match(/Q(\d) (20\d\d)|(\d)Q (20\d\d)/);if(q2)return +(q2[2]||q2[4])+((q2[1]||q2[3])-1)/4+.2;const y=String(s).match(/20\d\d/);if(!y)return 9999;const mn=String(s).match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (20\d\d)/);if(mn)return +mn[2]+MON.indexOf(mn[1])/12+.04;let b=+y[0];const t=String(s).toLowerCase();if(/end|late|2h/.test(t))b+=.85;else if(/mid/.test(t))b+=.5;else if(/1h|early/.test(t))b+=.25;else b+=.6;return b};
-  items.sort((a,b)=>key(a.timing)-key(b.timing));
-  const tk=today();const past=x=>/^\d{4}-\d{2}-\d{2}$/.test(x.timing)&&x.timing<tk;
-  $('cal').innerHTML=items.filter(x=>!past(x)).map(x=>`<li>${x.pd?'<span class="pdb">PDUFA</span> ':''}<b>${esc(x.t)}</b> · ${esc(x.event)} <span class="sm">${esc(/^\d{4}-/.test(x.timing||'')?fdate(x.timing,x.exact):x.timing)} · ${esc(x.drug)}</span>${x.guess?' <span class="guess">estimate</span>':''}</li>`).join('');
+  const per=k=>{if(k>=9999)return 'Date not set';const y=Math.floor(k),f=k-y;return f<.25?`Q1 ${y}`:f<.5?`Q2 ${y}`:f<.75?`Q3 ${y}`:`Q4 ${y}`};
+  const tk=today(),cs=$('csel').value,ct=$('ctyp').value;
+  const list=items.filter(x=>!(/^\d{4}-\d{2}-\d{2}$/.test(x.timing)&&x.timing<tk)).filter(x=>(!cs||x.t===cs)&&(!ct||x.pd)).map(x=>({...x,k:key(x.timing)})).sort((a,b)=>a.k-b.k);
+  let last='',h='';for(const x of list){const p=per(x.k);if(p!==last){h+=`<div class="per">${esc(p)}</div>`;last=p}
+    h+=`<div class="ci${x.pd?' pd':''}"><div><button class="tkb" data-go="${esc(x.t)}">${esc(x.t)}</button></div><div>${x.pd?'<span class="pdb">PDUFA</span> ':''}${esc(x.event)} <span class="sm">· ${esc(/^\d{4}-/.test(x.timing||'')?fdate(x.timing,x.exact):x.timing)} · ${esc(x.drug)}</span>${x.guess?' <span class="guess">estimate</span>':''}</div></div>`}
+  $('cal').innerHTML=h||'<p class="empty">Nothing matches.</p>';
 }
+function showView(){const v=['stocks','funds','catalysts'].includes(location.hash.slice(1))?location.hash.slice(1):'stocks';
+  for(const el of document.querySelectorAll('[data-view]'))el.hidden=el.dataset.view!==v;
+  for(const a of document.querySelectorAll('.nav a'))a.setAttribute('aria-selected',a.dataset.v===v)}
+addEventListener('hashchange',()=>{showView();scrollTo(0,0)});showView();
 function renderAll(){renderGrid();renderDetail();renderFunds()}
 function setStatus(){
   const m={db:'Pins and notes are saved to your account and follow you across devices.',local:'Pins and notes are saved in this browser only.',loading:'Connecting to your saved notes…'}[mode];
@@ -275,6 +306,8 @@ $('detw').addEventListener('input',e=>{if(e.target.id==='note'){upd(sel,{note:e.
 $('addf').addEventListener('submit',e=>{e.preventDefault();if(mode==='loading')return;const t=$('addt').value.trim().toUpperCase().replace(/[^A-Z0-9.]/g,''),n=$('addn').value.trim();if(!t||!n)return;
   if(!state[t]&&!prices.find(p=>p.ticker===t))upd(t,{custom:true,name:n,pinned:false,note:''});sel=t;tab='notes';$('addf').reset();renderAll()});
 $('filt').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(b){sector=b.dataset.sec;renderGrid()}});
+$('cal').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sel=b.dataset.go;tab='trials';renderGrid();renderDetail();location.hash='stocks';setTimeout(()=>$('det').scrollIntoView(),60)}});
+$('csel').addEventListener('change',renderCal);$('ctyp').addEventListener('change',renderCal);
 $('fsel').addEventListener('change',e=>{fund=e.target.value;renderFunds()});$('fflt').addEventListener('change',renderFunds);
 
 async function connect(){
@@ -294,6 +327,7 @@ Promise.all([fetch('data/prices.json').then(r=>r.json()),fetch('data/trials.json
   const [hd,...rows]=csv.trim().split(/\r?\n/);const keys=hd.split(',').map(k=>k.replace(/_musd$/,''));
   holds=rows.map(r=>{const v=r.split(','),o={};keys.forEach((k,i)=>o[k]=/^(val|sh)_/.test(k)?+v[i]||0:v[i]);if(!o.putcall&&/[A-Z]/.test(String(o.cusip||'').slice(6,8)))o.putcall='Convertible';return o});
   const funds=[...new Set(holds.map(h=>h.fund))];$('fsel').innerHTML=funds.map(f=>`<option>${esc(f)}</option>`).join('');fund=funds[0];
+  $('csel').innerHTML='<option value="">All stocks</option>'+t.companies.map(c=>`<option>${esc(c.ticker)}</option>`).join('');
   sel=prices[0]?.ticker;setStatus();renderAll();renderCal();if(sig)renderTells();
   $('foot').textContent=`Prices: ${p.source} 13F data: SEC EDGAR, quarters ending Jun 30 and Sep 30, 2026. Trials: briefing as of ${t.as_of}. Prices are delayed snapshots, not live quotes. Not investment advice.`;
   connect();
