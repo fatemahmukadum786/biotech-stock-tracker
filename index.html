@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biotech pitch tracker</title>
+<meta name="claude:search" content="An interactive biotech stock tracker: a watchlist with recent prices and 52-week ranges, pins, and private research notes for each stock. Each stock opens a panel of clinical trial updates with plain-language science summaries, upcoming catalysts and which hedge funds hold it according to SEC 13F filings. Like a personal equity research notebook or a stock screener for drug developers.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a research desk tool, calm and exact; the numbers and the science speak.
+   IDEA: an analyst's lab notebook clipped to a ticker tape: each stock is a specimen card.
+   PICTURE: the watchlist cards themselves, each with a 52-week range scale and a pointer.
+   COLOUR and TYPE: aluminium ground, black ink, orange pointer (precision instrument); Geist.
+   LAYOUT: modest title, cards grid, then the selected stock's trials / funds / notes, then the fund panel. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111,#eceef0);--mute:light-dark(#5b6068,#9aa0a8);--line:light-dark(#d3d5d9,#2e3136);--acc:#ff4f00;--up:light-dark(#0a7a45,#3ccf86);--dn:light-dark(#c0261c,#ff6b5e);--soft:light-dark(#f4f5f6,#24272b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:700}h3{font-size:17px;margin:0 0 4px}
+.sub{color:var(--mute);margin:6px 0 0;max-width:70ch}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.status{font-size:13px;color:var(--mute)}.status b{color:var(--ink);font-weight:500}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select{min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+form.add{display:flex;flex-wrap:wrap;gap:8px}form.add input{width:9em}form.add input+input{width:14em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:10px}
+.card.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.card .hd{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.tk{font-size:22px;font-weight:700;line-height:1}.nm{font-size:14px;color:var(--mute)}
+.pin{min-height:40px;width:40px;padding:0;display:grid;place-items:center;flex:none}
+.pin svg{width:18px;height:18px}.pin[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.px{display:flex;gap:10px;align-items:baseline;white-space:nowrap}.px .p{font-size:28px;font-weight:500;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.dn{color:var(--dn)}.sm{font-size:13px;color:var(--mute)}
+.scale{position:relative;height:38px;margin-top:2px}.scale .r{position:absolute;left:0;right:0;top:9px;height:4px;background:var(--line);border-radius:2px}
+.scale .pt{position:absolute;top:3px;width:3px;height:14px;background:var(--acc);border-radius:2px;transform:translateX(-50%)}
+.scale .lo,.scale .hi{position:absolute;top:19px;font-size:13px;color:var(--mute);white-space:nowrap}.scale .hi{right:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.chip.n{border-color:var(--acc)}
+.nextc{font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.det{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px}.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prog{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;background:var(--bg)}
+.prog p{margin:6px 0;max-width:75ch}.lab{font-size:13px;color:var(--mute);font-weight:500}
+.sent{font-size:13px;padding:1px 8px;border-radius:99px;margin-left:6px;white-space:nowrap;border:1px solid var(--line)}
+.sent.positive{color:var(--up);border-color:currentColor}.sent.negative{color:var(--dn);border-color:currentColor}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+textarea{width:100%;min-height:260px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.cal li{margin:4px 0}.cal{padding-left:18px;margin:0}
+.guess{font-size:12px;color:var(--acc);font-weight:500}
+.empty{color:var(--mute);padding:12px 0}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.scroll{overflow-x:auto}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.scale .pt{transition:left .5s ease}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>Biotech pitch tracker</h1>
+      <p class="sub">Your watchlist with prices, trial science and hedge fund positions. Pin a stock to keep it first, and keep your own notes on each one.</p></div>
+    <form class="add" id="addf" aria-label="Add a stock">
+      <input id="addt" placeholder="Ticker" maxlength="8" required aria-label="Ticker">
+      <input id="addn" placeholder="Company name" maxlength="60" required aria-label="Company name">
+      <button class="pri">Add stock</button>
+    </form>
+  </div>
+  <p class="status" id="status">Loading data…</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band det" id="det"><div class="wrap" id="detw"></div></section>
+
+<section class="band"><div class="wrap">
+  <div class="two">
+    <div>
+      <div class="top" style="align-items:center"><h2 style="margin:0">Fund holdings, Q3 2026 13F</h2>
+        <div class="row" style="margin:0"><select id="fsel" aria-label="Fund"></select><select id="fflt" aria-label="Filter">
+          <option value="all">Top by value</option><option value="new">New positions</option><option value="add">Added to</option><option value="cut">Cut</option><option value="exit">Exited</option></select></div></div>
+      <p class="sm" id="fnote"></p>
+      <div class="scroll"><table class="stack" id="ftab"></table></div>
+    </div>
+    <div><h2>Upcoming catalysts</h2><ol class="cal" id="cal"></ol></div>
+  </div>
+</div></section>
+<footer class="band"><div class="wrap" id="foot">Prices are delayed snapshots, not live quotes. 13F filings show positions at quarter end and are filed up to 45 days later. Not investment advice.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const ISSUER={KYMR:'KYMERA',QURE:'UNIQURE',SNY:'SANOFI',MRNA:'MODERNA'};
+const LSKEY='btTracker.v1';
+let prices=[],trials={},holds=[],sel=null,tab='trials',state={},mode='loading',db=null,fund='RTW';
+const saveTimers={};
+
+function load(){try{return JSON.parse(localStorage.getItem(LSKEY))||{}}catch{return{}}}
+function persistLocal(){try{localStorage.setItem(LSKEY,JSON.stringify(state))}catch{}}
+function saveDoc(t){
+  const d=state[t];if(!d)return;
+  if(mode==='db'){clearTimeout(saveTimers[t]);saveTimers[t]=setTimeout(()=>{db.doc('watch/'+t).set({...d}).then(()=>setSaved('Saved')).catch(()=>setSaved('Could not save, try again'))},700)}
+  else if(mode==='local'){persistLocal();setSaved('Saved in this browser')}
+}
+function setSaved(m){const e=$('saved');if(e)e.textContent=m}
+function upd(t,patch){state[t]={...(state[t]||{}),...patch,updatedAt:new Date().toISOString()};saveDoc(t)}
+
+function stocks(){
+  const list=prices.map(p=>({...p}));
+  for(const[t,d]of Object.entries(state))if(d.custom&&!list.find(x=>x.ticker===t))list.push({ticker:t,name:d.name||t,custom:true});
+  return list.sort((a,b)=>(!!state[b.ticker]?.pinned)-(!!state[a.ticker]?.pinned));
+}
+function issuerKey(s){return ISSUER[s.ticker]||String(s.name||'').toUpperCase().split(/[\s(]/)[0]}
+function holdersOf(s){const k=issuerKey(s);return k?holds.filter(h=>h.issuer.startsWith(k)):[]}
+function nextCat(t){const c=trials[t];if(!c)return null;for(const p of c.programs)for(const x of p.next_catalysts||[])return {...x,drug:p.drug};return null}
+
+const pinSvg='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg>';
+
+function renderGrid(){
+  const list=stocks();
+  $('grid').innerHTML=list.map(s=>{
+    const st=state[s.ticker]||{},pin=!!st.pinned;
+    let px='<div class="sm">No price data yet. Ask Claude to add it.</div>',sc='';
+    if(s.price!=null){const ch=(s.price/s.prev_close-1)*100,cls=ch>=0?'up':'dn';
+      px=`<div class="px"><span class="p">$${fmt(s.price)}</span><span class="${cls}">${ch>=0?'+':'−'}${fmt(Math.abs(ch))}%</span></div><div class="sm">${esc(s.quote_date)} · mkt cap $${fmt(s.mkt_cap_b,1)}B</div>`;
+      const pos=Math.max(0,Math.min(100,(s.price-s.low_52w)/(s.high_52w-s.low_52w)*100));
+      sc=`<div class="scale" title="52-week range"><div class="r"></div><div class="pt" style="left:${pos}%"></div><span class="lo">52w $${fmt(s.low_52w)}</span><span class="hi">$${fmt(s.high_52w)}</span></div>`}
+    const h=holdersOf(s).filter(x=>!x.putcall&&x.sh_q3>0);
+    const chips=h.map(x=>`<span class="chip${x.sh_q2==0?' n':''}">${esc(x.fund)} ${x.sh_q3>x.sh_q2?'▲':x.sh_q3<x.sh_q2?'▼':''}</span>`).join('');
+    const nc=nextCat(s.ticker);
+    return `<article class="card${sel===s.ticker?' sel':''}" tabindex="0" data-t="${esc(s.ticker)}" aria-label="${esc(s.name)}">
+      <div class="hd"><div><div class="tk">${esc(s.ticker)}</div><div class="nm">${esc(s.name)}</div></div>
+      <button class="pin" data-pin="${esc(s.ticker)}" aria-pressed="${pin}" aria-label="${pin?'Unpin':'Pin'} ${esc(s.ticker)}" ${mode==='loading'?'disabled':''}>${pinSvg}</button></div>
+      ${px}${sc}${chips?`<div class="chips">${chips}</div>`:''}
+      ${nc?`<div class="nextc"><span class="lab">Next:</span> ${esc(nc.event)} <span class="sm">(${esc(nc.timing)})</span></div>`:''}
+      ${st.note?`<div class="sm">Note updated ${esc(new Date(st.updatedAt).toLocaleDateString())}</div>`:''}
+    </article>`}).join('');
+}
+
+function renderDetail(){
+  const s=stocks().find(x=>x.ticker===sel);
+  if(!s){$('detw').innerHTML='<p class="empty">Pick a stock above to see its trials, fund holders and your notes.</p>';return}
+  const tabs=[['trials','Trials and science'],['funds','Fund holders'],['notes','My notes']];
+  let body='';
+  if(tab==='trials'){
+    const c=trials[s.ticker];
+    body=!c?'<p class="empty">No trial briefing for this stock yet. Ask Claude to add one.</p>':
+      `<p class="sm">${esc(c.cash_runway)}</p>`+c.programs.map(p=>{const r=p.latest_readout;
+      return `<div class="prog"><h3>${esc(p.drug)}</h3><div class="sm">${esc(p.target)} · ${esc((p.indications||[]).join(', '))} · <b>${esc(p.phase)}</b></div>
+      <p><span class="lab">The science.</span> ${esc(p.science)}</p>
+      ${r?`<p><span class="lab">Latest readout${r.date?' ('+esc(r.date)+')':''}${r.trial?', '+esc(r.trial):''}.</span>${r.sentiment?`<span class="sent ${esc(r.sentiment)}">${esc(r.sentiment)}</span>`:''}<br>${esc(r.summary)}${safeUrl(r.source)?` <a href="${esc(r.source)}" target="_blank" rel="noopener">Source</a>`:''}</p>`:''}
+      ${(p.next_catalysts||[]).length?`<p><span class="lab">Next:</span> ${p.next_catalysts.map(x=>esc(x.event)+' <span class="sm">('+esc(x.timing)+')</span>'+(x.guess?' <span class="guess">estimate</span>':'')).join('; ')}</p>`:''}
+      ${(p.nct_ids||[]).length?`<p class="sm">ClinicalTrials.gov: ${p.nct_ids.map(n=>`<a href="https://clinicaltrials.gov/study/${encodeURIComponent(n)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}${p.nct_note?' · '+esc(p.nct_note)+(p.nct_note_guess?' <span class="guess">estimate</span>':''):''}</p>`:''}</div>`}).join('');
+  }else if(tab==='funds'){
+    const h=holdersOf(s);
+    body=!h.length?'<p class="empty">None of the followed funds (RTW, Commodore, Millennium) reported this stock in Q2 or Q3 2026.</p>':
+      `<div class="scroll"><table class="stack"><thead><tr><th>Fund</th><th>Type</th><th class="n">Shares Q3</th><th class="n">Shares Q2</th><th class="n">Change</th><th class="n">Value Q3</th></tr></thead><tbody>${h.map(x=>`<tr><td>${esc(x.fund)}</td><td>${esc(x.putcall||'Shares')}</td><td class="n">${fmt(x.sh_q3,0)}</td><td class="n">${fmt(x.sh_q2,0)}</td><td class="n">${chg(x)}</td><td class="n">$${fmt(x.val_q3,1)}M</td></tr>`).join('')}</tbody></table></div>
+      <p class="sm">Options rows are notional exposure, not a bet direction on their own: puts can hedge a long position.</p>`;
+  }else{
+    const st=state[s.ticker]||{};
+    body=`<label class="lab" for="note">Research notes on ${esc(s.name)}</label>
+      <textarea id="note" placeholder="Thesis, risks, questions for management, price targets…" ${mode==='loading'?'disabled':''}>${esc(st.note||'')}</textarea>
+      <div class="row"><button id="stamp" ${mode==='loading'?'disabled':''}>Add today's date</button>${s.custom?`<button id="rm">Remove from watchlist</button>`:''}
+      <span class="sm" id="saved">${st.updatedAt?'Last saved '+esc(new Date(st.updatedAt).toLocaleString()):''}</span></div>`;
+  }
+  $('detw').innerHTML=`<div class="top"><div><h2 style="margin:0">${esc(s.name)} <span class="sm">${esc(s.ticker)}</span></h2>${s.blurb?`<p class="sub">${esc(s.blurb)}</p>`:''}</div></div>
+    <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}</div>${body}`;
+}
+function chg(x){const d=x.sh_q3-x.sh_q2;if(x.sh_q2==0&&x.sh_q3>0)return '<span class="up">New</span>';if(x.sh_q3==0)return '<span class="dn">Exited</span>';if(!d)return '—';const p=d/x.sh_q2*100;return `<span class="${d>0?'up':'dn'}">${d>0?'+':'−'}${fmt(Math.abs(p),0)}%</span>`}
+
+function renderFunds(){
+  const f=$('fflt').value;let r=holds.filter(h=>h.fund===fund);
+  const tot=r.reduce((a,h)=>a+(h.putcall?0:h.val_q3),0);
+  if(f==='new')r=r.filter(h=>h.sh_q2==0&&h.sh_q3>0);else if(f==='add')r=r.filter(h=>h.sh_q2>0&&h.sh_q3>h.sh_q2);
+  else if(f==='cut')r=r.filter(h=>h.sh_q3>0&&h.sh_q3<h.sh_q2);else if(f==='exit')r=r.filter(h=>h.sh_q3==0);
+  r=r.sort((a,b)=>f==='exit'?b.val_q2-a.val_q2:b.val_q3-a.val_q3).slice(0,25);
+  $('fnote').textContent=`${fund}: $${fmt(tot/1000,2)}B in reported share positions across ${holds.filter(h=>h.fund===fund&&!h.putcall&&h.sh_q3>0).length} names. Showing up to 25.`;
+  const watch=new Set(stocks().map(issuerKey));
+  $('ftab').innerHTML=`<thead><tr><th>Issuer</th><th class="n">Value Q3</th><th class="n">Value Q2</th><th class="n">Shares</th></tr></thead><tbody>${r.map(h=>`<tr><td>${[...watch].some(k=>k&&h.issuer.startsWith(k))?'<b>':''}${esc(h.issuer)}${h.putcall?' ('+esc(h.putcall)+')':''}${[...watch].some(k=>k&&h.issuer.startsWith(k))?'</b> <span class="chip n">watchlist</span>':''}</td><td class="n">$${fmt(h.val_q3,1)}M</td><td class="n">$${fmt(h.val_q2,1)}M</td><td class="n">${chg(h)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Nothing here.</td></tr>'}</tbody>`;
+}
+
+function renderCal(){
+  const items=[];for(const c of Object.values(trials))for(const p of c.programs)for(const x of p.next_catalysts||[])items.push({t:c.ticker,drug:p.drug,...x});
+  const key=s=>{const m=String(s).match(/(\d{4})-(\d{2})-(\d{2})/);if(m)return +m[1]+(+m[2]-1)/12+ +m[3]/365;const y=String(s).match(/20\d\d/);if(!y)return 9999;let b=+y[0];const t=String(s).toLowerCase();if(/end|late|2h/.test(t))b+=.85;else if(/mid/.test(t))b+=.5;else if(/1h|early/.test(t))b+=.25;else b+=.6;return b};
+  items.sort((a,b)=>key(a.timing)-key(b.timing));
+  $('cal').innerHTML=items.map(x=>`<li><b>${esc(x.t)}</b> · ${esc(x.event)} <span class="sm">${esc(x.timing)} · ${esc(x.drug)}</span>${x.guess?' <span class="guess">estimate</span>':''}</li>`).join('');
+}
+function renderAll(){renderGrid();renderDetail();renderFunds()}
+function setStatus(){
+  const m={db:'Pins and notes are saved to your account and follow you across devices.',local:'Pins and notes are saved in this browser only.',loading:'Connecting to your saved notes…'}[mode];
+  $('status').innerHTML=`Prices as of <b>${esc(window._asof||'')}</b> (delayed). ${m}`;
+}
+
+$('grid').addEventListener('click',e=>{const p=e.target.closest('[data-pin]');if(p){e.stopPropagation();const t=p.dataset.pin;upd(t,{pinned:!state[t]?.pinned});renderGrid();return}
+  const c=e.target.closest('.card');if(c){sel=c.dataset.t;renderGrid();renderDetail();$('det').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+$('grid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();e.target.click()}});
+$('detw').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;renderDetail();return}
+  if(e.target.id==='stamp'){const ta=$('note');const d=new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});ta.value=`${d}: \n\n`+ta.value;ta.focus();ta.setSelectionRange(d.length+2,d.length+2);upd(sel,{note:ta.value});setSaved('Saving…')}
+  if(e.target.id==='rm'){const t=sel;if(mode==='db')db.doc('watch/'+t).delete().catch(()=>{});delete state[t];persistLocal();sel=null;renderAll()}});
+$('detw').addEventListener('input',e=>{if(e.target.id==='note'){upd(sel,{note:e.target.value});setSaved('Saving…');renderGrid()}});
+$('addf').addEventListener('submit',e=>{e.preventDefault();if(mode==='loading')return;const t=$('addt').value.trim().toUpperCase().replace(/[^A-Z0-9.]/g,''),n=$('addn').value.trim();if(!t||!n)return;
+  if(!state[t]&&!prices.find(p=>p.ticker===t))upd(t,{custom:true,name:n,pinned:false,note:''});sel=t;tab='notes';$('addf').reset();renderAll()});
+$('fsel').addEventListener('change',e=>{fund=e.target.value;renderFunds()});$('fflt').addEventListener('change',renderFunds);
+
+async function connect(){
+  let to=setTimeout(()=>{if(mode==='loading'){mode='local';state=load();setStatus();renderAll()}},10000);
+  try{db=window.claude?.use?await window.claude.use('db'):null}catch{db=null}
+  if(!db){clearTimeout(to);if(mode==='loading'){mode='local';state=load();setStatus();renderAll()}return}
+  db.collection('watch').onSnapshot(snap=>{clearTimeout(to);if(snap.metadata?.fromCache&&!snap.docs.length&&mode==='loading')return;
+    const next={};for(const d of snap.docs)next[d.id]=d.data();
+    const editing=document.activeElement?.id==='note';
+    mode='db';state={...next};setStatus();renderGrid();if(!editing)renderDetail();renderFunds()},
+    ()=>{clearTimeout(to);if(mode==='loading'){mode='local';state=load();setStatus();renderAll()}});
+}
+
+Promise.all([fetch('data/prices.json').then(r=>r.json()),fetch('data/trials.json').then(r=>r.json()),fetch('data/holdings.csv').then(r=>r.text())]).then(([p,t,csv])=>{
+  prices=p.stocks;window._asof=p.as_of;for(const c of t.companies)trials[c.ticker]=c;
+  const [hd,...rows]=csv.trim().split(/\r?\n/);const keys=hd.split(',');
+  holds=rows.map(r=>{const v=r.split(','),o={};keys.forEach((k,i)=>o[k]=/^(val|sh)_/.test(k)?+v[i]||0:v[i]);return o});
+  const funds=[...new Set(holds.map(h=>h.fund))];$('fsel').innerHTML=funds.map(f=>`<option>${esc(f)}</option>`).join('');fund=funds[0];
+  sel=prices[0]?.ticker;setStatus();renderAll();renderCal();
+  $('foot').textContent=`Prices: ${p.source} 13F data: SEC EDGAR, quarters ending Jun 30 and Sep 30, 2026. Trials: briefing as of ${t.as_of}. Prices are delayed snapshots, not live quotes. Not investment advice.`;
+  connect();
+}).catch(()=>{$('status').textContent='Could not load the data files. Try reloading the page.'});
+}
+</script>
+</body>
+</html>

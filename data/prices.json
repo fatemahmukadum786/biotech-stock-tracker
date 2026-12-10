@@ -1,0 +1,10 @@
+{
+  "as_of": "2026-12-10",
+  "source": "Stock Alarm quote snapshots (pro.stockalarm.io), read 2026-12-10. Delayed, not live.",
+  "stocks": [
+    {"ticker":"KYMR","name":"Kymera Therapeutics","exchange":"Nasdaq","price":164.24,"prev_close":164.13,"quote_date":"2026-12-09","mkt_cap_b":14.02,"low_52w":66.20,"high_52w":182.26,"blurb":"Oral protein degraders for immunology. KT-621 (STAT6) hit all Phase 2b goals in eczema on Nov 23."},
+    {"ticker":"QURE","name":"uniQure","exchange":"Nasdaq","price":21.84,"prev_close":22.14,"quote_date":"2026-12-10","mkt_cap_b":1.53,"low_52w":8.73,"high_52w":51.72,"blurb":"Gene therapy. AMT-130 for Huntington's is under FDA Priority Review, PDUFA May 1, 2027."},
+    {"ticker":"SNY","name":"Sanofi (ADR)","exchange":"Nasdaq","price":52.60,"prev_close":53.97,"quote_date":"2026-12-10","mkt_cap_b":126.53,"low_52w":39.07,"high_52w":55.19,"blurb":"Big pharma leaning on Dupixent until 2031; amlitelimab shelved, tolebrutinib rejected. Partners with Kymera on IRAK4."},
+    {"ticker":"MRNA","name":"Moderna","exchange":"Nasdaq","price":251.24,"prev_close":258.39,"quote_date":"2026-12-08","mkt_cap_b":102.27,"low_52w":26.89,"high_52w":280.80,"blurb":"Up ~8x this year on the Phase 3 melanoma win for its personalized cancer vaccine with Merck."}
+  ]
+}
