@@ -186,7 +186,7 @@ function renderDetail(){
     const h=holdersOf(s);
     body=!h.length?'<p class="empty">None of the followed funds (RTW, Commodore, Millennium) reported this stock in Q2 or Q3 2026.</p>':
       `<div class="scroll"><table class="stack"><thead><tr><th>Fund</th><th>Type</th><th class="n">Shares Q3</th><th class="n">Shares Q2</th><th class="n">Change</th><th class="n">Value Q3</th></tr></thead><tbody>${h.map(x=>`<tr><td>${esc(x.fund)}</td><td>${x.putcall?`<span class="opt ${esc(x.putcall.toLowerCase())}">${esc(x.putcall)}s</span>`:'Shares'}</td><td class="n">${fmt(x.sh_q3,0)}</td><td class="n">${fmt(x.sh_q2,0)}</td><td class="n">${chg(x)}</td><td class="n">$${fmt(x.val_q3,1)}M</td></tr>`).join('')}</tbody></table></div>
-      <p class="sm">For puts and calls, 13F reports the shares underlying the options and their market value (notional exposure), not what was paid for them. 13F doesn't show strikes or expiries, and a put can be a hedge on a share position rather than a bearish bet.</p>`;
+      <p class="sm">For puts and calls, 13F reports the shares underlying the options and their market value (notional exposure), not what was paid for them. 13F doesn't show strikes or expiries, and a put can be a hedge on a share position rather than a bearish bet. For convertible notes the share columns hold principal in dollars.</p>`;
   }else{
     const st=state[s.ticker]||{};
     body=`<label class="lab" for="note">Research notes on ${esc(s.name)}</label>
@@ -250,7 +250,7 @@ async function connect(){
 Promise.all([fetch('data/prices.json').then(r=>r.json()),fetch('data/trials.json').then(r=>r.json()),fetch('data/holdings.csv').then(r=>r.text())]).then(([p,t,csv])=>{
   prices=p.stocks;window._asof=p.as_of;for(const c of t.companies)trials[c.ticker]=c;
   const [hd,...rows]=csv.trim().split(/\r?\n/);const keys=hd.split(',').map(k=>k.replace(/_musd$/,''));
-  holds=rows.map(r=>{const v=r.split(','),o={};keys.forEach((k,i)=>o[k]=/^(val|sh)_/.test(k)?+v[i]||0:v[i]);return o});
+  holds=rows.map(r=>{const v=r.split(','),o={};keys.forEach((k,i)=>o[k]=/^(val|sh)_/.test(k)?+v[i]||0:v[i]);if(!o.putcall&&/[A-Z]/.test(String(o.cusip||'').slice(6,8)))o.putcall='Convertible';return o});
   const funds=[...new Set(holds.map(h=>h.fund))];$('fsel').innerHTML=funds.map(f=>`<option>${esc(f)}</option>`).join('');fund=funds[0];
   sel=prices[0]?.ticker;setStatus();renderAll();renderCal();
   $('foot').textContent=`Prices: ${p.source} 13F data: SEC EDGAR, quarters ending Jun 30 and Sep 30, 2026. Trials: briefing as of ${t.as_of}. Prices are delayed snapshots, not live quotes. Not investment advice.`;
