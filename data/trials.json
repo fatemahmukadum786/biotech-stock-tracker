@@ -1,229 +1,818 @@
 {
-  "schema_version": 1,
-  "as_of": "2026-12-10",
-  "notes": "Feed for the tracker page. One entry per company; each program has a plain-language science summary, latest readout, next catalyst, and ClinicalTrials.gov NCT ids. Fields marked guess=true are my inference, not stated by the source.",
-  "companies": [
+ "schema_version": 1,
+ "as_of": "2026-12-10",
+ "notes": "Feed for the tracker page. One entry per company; each program has a plain-language science summary, latest readout, next catalyst, and ClinicalTrials.gov NCT ids. Fields marked guess=true are my inference, not stated by the source.",
+ "companies": [
+  {
+   "ticker": "KYMR",
+   "name": "Kymera Therapeutics",
+   "cash_runway": "$1.6B (Sep 30, 2026), runway into 2029",
+   "programs": [
     {
-      "ticker": "KYMR",
-      "name": "Kymera Therapeutics",
-      "cash_runway": "$1.6B (Sep 30, 2026), runway into 2029",
-      "programs": [
-        {
-          "drug": "KT-621",
-          "target": "STAT6 (oral degrader)",
-          "indications": ["Atopic dermatitis", "Eosinophilic asthma"],
-          "phase": "Phase 2b",
-          "science": "Eczema and allergic asthma are driven by two immune signals, IL-4 and IL-13. Both pass their message into the cell through a single protein, STAT6. Dupixent blocks the receptor on the outside of the cell with an injection; KT-621 is a pill that tags STAT6 for the cell's own garbage disposal (the proteasome), so the signal has nowhere to go.",
-          "latest_readout": {
-            "date": "2026-11-23",
-            "trial": "BROADEN2",
-            "summary": "244 patients, 16 weeks, three doses vs placebo. All doses hit. Mid dose: EASI -72% vs -27% placebo; EASI-75 62% vs 22%; vIGA 0/1 38% vs 11%; itch NRS>=4-pt drop 52% vs 13%. Conjunctivitis 11-20% (a known class effect of blocking IL-4/13). 4 SAEs, all unrelated.",
-            "sentiment": "positive",
-            "source": "https://www.dermatologytimes.com/view/oral-stat6-degrader-kt-621-meets-phase-2b-goals-atopic-dermatitis"
-          },
-          "next_catalysts": [
-            {"event": "First Phase 3 in atopic dermatitis starts", "timing": "by mid-2027"},
-            {"event": "BREADTH Phase 2b asthma topline", "timing": "late 2027"}
-          ],
-          "nct_ids": ["NCT07217015", "NCT07323654", "NCT07677059", "NCT07823205"],
-          "nct_note": "NCT07217015 is listed as a 200-patient AD Phase 2; I believe it is BROADEN2 (enrollment field not yet updated to 244).",
-          "nct_note_guess": true
-        },
-        {
-          "drug": "KT-579",
-          "target": "IRF5 (oral degrader)",
-          "indications": ["Systemic lupus erythematosus"],
-          "phase": "Phase 1 done; Phase 1b planned",
-          "science": "IRF5 is a master switch inside immune cells that turns on interferon and other inflammatory signals that are overactive in lupus. No drug has been able to block it directly; degrading it removes the switch.",
-          "latest_readout": {
-            "date": "2026-11",
-            "trial": "Phase 1 healthy volunteers",
-            "summary": ">=90% IRF5 degradation in blood; day-14 cytokine cuts: IFN-beta 98%, IL-1beta 94%, TNF 88%. Safety like placebo.",
-            "sentiment": "positive"
-          },
-          "next_catalysts": [{"event": "LUMORA Phase 1b in lupus (~30 pts) starts", "timing": "early 2027"}],
-          "nct_ids": ["NCT07412288"]
-        },
-        {
-          "drug": "KT-485 / SAR447971",
-          "target": "IRAK4 (oral degrader), partnered with Sanofi",
-          "indications": ["Hidradenitis suppurativa"],
-          "phase": "Phase 1",
-          "science": "IRAK4 relays alarm signals from IL-1 and toll-like receptors. Degrading it (rather than blocking its kinase) also removes its scaffolding role.",
-          "latest_readout": null,
-          "next_catalysts": [],
-          "nct_ids": ["NCT07629336"]
-        }
-      ]
+     "drug": "KT-621",
+     "target": "STAT6 (oral degrader)",
+     "indications": [
+      "Atopic dermatitis",
+      "Eosinophilic asthma"
+     ],
+     "phase": "Phase 2b",
+     "science": "Eczema and allergic asthma are driven by two immune signals, IL-4 and IL-13. Both pass their message into the cell through a single protein, STAT6. Dupixent blocks the receptor on the outside of the cell with an injection; KT-621 is a pill that tags STAT6 for the cell's own garbage disposal (the proteasome), so the signal has nowhere to go.",
+     "latest_readout": {
+      "date": "2026-11-23",
+      "trial": "BROADEN2",
+      "summary": "244 patients, 16 weeks, three doses vs placebo. All doses hit. Mid dose: EASI -72% vs -27% placebo; EASI-75 62% vs 22%; vIGA 0/1 38% vs 11%; itch NRS>=4-pt drop 52% vs 13%. Conjunctivitis 11-20% (a known class effect of blocking IL-4/13). 4 SAEs, all unrelated.",
+      "sentiment": "positive",
+      "source": "https://www.dermatologytimes.com/view/oral-stat6-degrader-kt-621-meets-phase-2b-goals-atopic-dermatitis"
+     },
+     "next_catalysts": [
+      {
+       "event": "First Phase 3 in atopic dermatitis starts",
+       "timing": "by mid-2027"
+      },
+      {
+       "event": "BREADTH Phase 2b asthma topline",
+       "timing": "late 2027"
+      }
+     ],
+     "nct_ids": [
+      "NCT07217015",
+      "NCT07323654",
+      "NCT07677059",
+      "NCT07823205"
+     ],
+     "nct_note": "NCT07217015 is listed as a 200-patient AD Phase 2; I believe it is BROADEN2 (enrollment field not yet updated to 244).",
+     "nct_note_guess": true
     },
     {
-      "ticker": "QURE",
-      "name": "uniQure",
-      "cash_runway": "$768M (Sep 30, 2026), runway into 2030",
-      "programs": [
-        {
-          "drug": "AMT-130 (ifezuntirgene inilparvovec)",
-          "target": "Huntingtin gene (AAV5 microRNA gene therapy)",
-          "indications": ["Huntington's disease"],
-          "phase": "BLA under Priority Review (accelerated approval)",
-          "science": "Huntington's is caused by a faulty huntingtin gene whose protein slowly kills neurons in the striatum. A neurosurgeon infuses a harmless virus into that brain region once; the virus carries instructions for a small RNA that intercepts the huntingtin message so less toxic protein is made.",
-          "latest_readout": {
-            "date": "2026-09",
-            "trial": "Phase 1/2 48-month data (12 high-dose pts vs external control)",
-            "summary": "TFC 61% slowing (nominal p=0.008). cUHDRS 44% slowing, NOT significant (p=0.144), weaker than the 75-80% seen at 36 months. CSF NfL (nerve damage marker) near baseline. BLA rests on 36-month data.",
-            "sentiment": "mixed",
-            "source": "https://finviz.com/news/415282/uniqure-announces-third-quarter-2026-financial-results-and-provides-company-update"
-          },
-          "next_catalysts": [
-            {"event": "US confirmatory trial screening starts (~200 pts, TFC at 36 mo)", "timing": "by end of 2026"},
-            {"event": "FDA advisory committee (tentative, undated)", "timing": "before PDUFA", "guess": true},
-            {"event": "PDUFA date", "timing": "2027-05-01"}
-          ],
-          "nct_ids": ["NCT04120493", "NCT05243017"]
-        },
-        {
-          "drug": "AMT-260",
-          "target": "GRIK2 (AAV9 gene therapy)",
-          "indications": ["Refractory mesial temporal lobe epilepsy"],
-          "phase": "Phase 1/2a",
-          "science": "Turns down a kainate receptor that keeps hippocampal circuits hyperexcitable in this form of epilepsy.",
-          "latest_readout": {"date": "2026-06", "summary": "3 of 6 low-dose pts had 79-100% seizure reduction at months 4-6. Very small n.", "sentiment": "early positive"},
-          "next_catalysts": [{"event": "Second cohort update", "timing": "1H 2027"}],
-          "nct_ids": ["NCT06063850"]
-        },
-        {
-          "drug": "AMT-191",
-          "target": "GLA gene (AAV5 gene therapy)",
-          "indications": ["Fabry disease"],
-          "phase": "Phase 1/2",
-          "science": "Gives liver cells a working copy of the enzyme Fabry patients lack.",
-          "latest_readout": {"date": "2026-08", "summary": "Dosing resumed after liver-enzyme elevations in two mid-dose pts resolved with immunosuppression.", "sentiment": "watch"},
-          "next_catalysts": [{"event": "All-cohort data", "timing": "1H 2027"}],
-          "nct_ids": ["NCT06270316"]
-        }
-      ]
+     "drug": "KT-579",
+     "target": "IRF5 (oral degrader)",
+     "indications": [
+      "Systemic lupus erythematosus"
+     ],
+     "phase": "Phase 1 done; Phase 1b planned",
+     "science": "IRF5 is a master switch inside immune cells that turns on interferon and other inflammatory signals that are overactive in lupus. No drug has been able to block it directly; degrading it removes the switch.",
+     "latest_readout": {
+      "date": "2026-11",
+      "trial": "Phase 1 healthy volunteers",
+      "summary": ">=90% IRF5 degradation in blood; day-14 cytokine cuts: IFN-beta 98%, IL-1beta 94%, TNF 88%. Safety like placebo.",
+      "sentiment": "positive"
+     },
+     "next_catalysts": [
+      {
+       "event": "LUMORA Phase 1b in lupus (~30 pts) starts",
+       "timing": "early 2027"
+      }
+     ],
+     "nct_ids": [
+      "NCT07412288"
+     ]
     },
     {
-      "ticker": "SNY",
-      "name": "Sanofi",
-      "cash_runway": "Large-cap; Dupixent Q3 2026 sales EUR 5.7B (+35%), loss of exclusivity 2031",
-      "programs": [
-        {
-          "drug": "Amlitelimab",
-          "target": "OX40 ligand (antibody)",
-          "indications": ["Atopic dermatitis"],
-          "phase": "Discontinued in AD (Jul 2026); celiac Phase 2 continues",
-          "science": "Was meant to calm the T cells that keep eczema going by blocking the OX40 'keep fighting' signal. Phase 3 was positive but weaker than hoped, and Kaposi's sarcoma cases appeared, a concern also seen with Amgen's rocatinlimab.",
-          "latest_readout": {"date": "2026-07-24", "summary": "Shelved after benefit-risk review. This was the leading candidate to replace Dupixent.", "sentiment": "negative"},
-          "next_catalysts": [{"event": "Celiac Phase 2 data", "timing": "end of 2026"}],
-          "nct_ids": []
-        },
-        {
-          "drug": "Tolebrutinib",
-          "target": "BTK (oral, brain-penetrant)",
-          "indications": ["Non-relapsing secondary progressive MS"],
-          "phase": "FDA complete response letter (Dec 2025)",
-          "science": "Aims at smoldering inflammation inside the brain from microglia and B cells, which current MS drugs barely touch. HERCULES delayed disability progression 31%, but the PPMS trial and two relapsing-MS trials failed.",
-          "latest_readout": {"date": "2025-12-24", "summary": "FDA CRL; Sanofi did not mention it on the Q3 2026 call.", "sentiment": "negative"},
-          "next_catalysts": [],
-          "nct_ids": []
-        },
-        {
-          "drug": "Duvakitug",
-          "target": "TL1A (antibody, with Teva)",
-          "indications": ["Ulcerative colitis", "Crohn's disease"],
-          "phase": "Phase 3",
-          "science": "TL1A drives both gut inflammation and scarring (fibrosis); blocking it may address both.",
-          "latest_readout": {"date": "2026", "summary": "Management says Phase 2 induction and maintenance were strong; no new numbers.", "sentiment": "positive"},
-          "next_catalysts": [{"event": "Phase 3 UC readout", "timing": "2028"}],
-          "nct_ids": ["NCT07185009", "NCT07812116"]
-        },
-        {
-          "drug": "Riliprubart",
-          "target": "Complement C1s (antibody)",
-          "indications": ["CIDP"],
-          "phase": "Phase 3",
-          "science": "Blocks the start of the complement cascade, which damages the insulation (myelin) of peripheral nerves in CIDP. Being tested against IVIG, the standard of care.",
-          "latest_readout": null,
-          "next_catalysts": [{"event": "Phase 3 vs IVIG readout", "timing": "2027"}],
-          "nct_ids": ["NCT06290128", "NCT06290141"]
-        },
-        {
-          "drug": "Frexalimab",
-          "target": "CD40L (antibody)",
-          "indications": ["Relapsing MS", "Secondary progressive MS", "Type 1 diabetes"],
-          "phase": "Phase 3",
-          "science": "Cuts the CD40/CD40L handshake between T cells and B cells without depleting them.",
-          "latest_readout": {"date": "2026-10", "summary": "Phase 3 fully enrolled; observation extended to gather enough events.", "sentiment": "neutral"},
-          "next_catalysts": [{"event": "Phase 3 MS readout", "timing": "2028"}],
-          "nct_ids": ["NCT07412470", "NCT06500702"]
-        }
-      ]
-    },
-    {
-      "ticker": "MRNA",
-      "name": "Moderna",
-      "cash_runway": "~ $9B liquidity expected at year-end 2026; 2026 revenue growth guided 15-25%",
-      "programs": [
-        {
-          "drug": "Intismeran autogene (mRNA-4157/V940), with Merck",
-          "target": "Individualized neoantigen therapy",
-          "indications": ["Adjuvant high-risk melanoma", "NSCLC", "other tumors"],
-          "phase": "Phase 3 positive; filing preparation",
-          "science": "Each patient's tumor is sequenced, and up to 34 mutations unique to that tumor are encoded in a custom mRNA shot. It trains T cells to hunt leftover cancer cells, while Keytruda removes the brakes on those T cells.",
-          "latest_readout": {
-            "date": "2026-10",
-            "trial": "INTerpath-001 (ESMO 2026, NEJM)",
-            "summary": "With Keytruda vs Keytruda alone: recurrence or death -42% (HR 0.58), distant metastasis or death -38% (HR 0.62). Side effects mostly fever, injection-site pain, fatigue.",
-            "sentiment": "positive"
-          },
-          "next_catalysts": [
-            {"event": "US/EU regulatory submissions", "timing": "undated; likely 2027", "guess": true},
-            {"event": "INTerpath-002 (NSCLC) and other Phase 3 readouts", "timing": "undated"}
-          ],
-          "nct_ids": ["NCT05933577", "NCT06077760", "NCT06623422", "NCT07513376"]
-        },
-        {
-          "drug": "mRNA-3927",
-          "target": "Propionyl-CoA carboxylase (PCCA/PCCB mRNA)",
-          "indications": ["Propionic acidemia"],
-          "phase": "Registrational",
-          "science": "Children with propionic acidemia lack a liver enzyme that breaks down certain amino acids, so toxic acids build up and cause metabolic crises. Regular IV infusions of mRNA in lipid particles let the liver make the missing enzyme itself.",
-          "latest_readout": null,
-          "next_catalysts": [{"event": "Registrational readout", "timing": "late 2026 (imminent)"}],
-          "nct_ids": ["NCT04159103", "NCT05130437"]
-        },
-        {
-          "drug": "mRNA-2808",
-          "target": "mRNA-encoded T-cell engager, three myeloma antigens",
-          "indications": ["Relapsed/refractory multiple myeloma"],
-          "phase": "Phase 1/2",
-          "science": "Instead of manufacturing a bispecific antibody, the patient's own cells are given mRNA to make one that links T cells to myeloma cells.",
-          "latest_readout": {"date": "2026-11", "summary": "Responses in 4 of 11 heavily pretreated patients.", "sentiment": "early"},
-          "next_catalysts": [{"event": "ASH oral presentation", "timing": "2026-12-12"}],
-          "nct_ids": ["NCT07116616"]
-        },
-        {
-          "drug": "mRNA-1010 (mFLUSIVA) / mRNA-1083 (flu+COVID)",
-          "target": "Influenza hemagglutinin (+ SARS-CoV-2 spike)",
-          "indications": ["Seasonal flu", "Flu + COVID"],
-          "phase": "Approved (US Aug 2026 for flu; combo approved Canada/EU)",
-          "science": "Same mRNA platform as the COVID shot, encoding flu surface proteins; strains can be swapped quickly each season.",
-          "latest_readout": {"date": "2026-11", "summary": ">110k US doses in limited launch; broad launch 2027-28 season. Combo awaiting FDA refiling guidance.", "sentiment": "positive"},
-          "next_catalysts": [{"event": "FDA path for flu+COVID combo", "timing": "undated"}],
-          "nct_ids": []
-        },
-        {
-          "drug": "mRNA-1403",
-          "target": "Norovirus VLP",
-          "indications": ["Norovirus"],
-          "phase": "Phase 3 (interim miss)",
-          "science": "Encodes norovirus capsid proteins to prevent gastroenteritis.",
-          "latest_readout": {"date": "2026-11", "summary": "Interim analysis did not meet early-success criteria; next steps pending FDA talks.", "sentiment": "negative"},
-          "next_catalysts": [],
-          "nct_ids": []
-        }
-      ]
+     "drug": "KT-485 / SAR447971",
+     "target": "IRAK4 (oral degrader), partnered with Sanofi",
+     "indications": [
+      "Hidradenitis suppurativa"
+     ],
+     "phase": "Phase 1",
+     "science": "IRAK4 relays alarm signals from IL-1 and toll-like receptors. Degrading it (rather than blocking its kinase) also removes its scaffolding role.",
+     "latest_readout": null,
+     "next_catalysts": [],
+     "nct_ids": [
+      "NCT07629336"
+     ]
     }
-  ]
+   ],
+   "regulatory": [
+    {
+     "drug": "KT-621",
+     "event": "No filing yet; Phase 3 start by mid-2027",
+     "date": null,
+     "status": "none"
+    }
+   ]
+  },
+  {
+   "ticker": "QURE",
+   "name": "uniQure",
+   "cash_runway": "$768M (Sep 30, 2026), runway into 2030",
+   "programs": [
+    {
+     "drug": "AMT-130 (ifezuntirgene inilparvovec)",
+     "target": "Huntingtin gene (AAV5 microRNA gene therapy)",
+     "indications": [
+      "Huntington's disease"
+     ],
+     "phase": "BLA under Priority Review (accelerated approval)",
+     "science": "Huntington's is caused by a faulty huntingtin gene whose protein slowly kills neurons in the striatum. A neurosurgeon infuses a harmless virus into that brain region once; the virus carries instructions for a small RNA that intercepts the huntingtin message so less toxic protein is made.",
+     "latest_readout": {
+      "date": "2026-09",
+      "trial": "Phase 1/2 48-month data (12 high-dose pts vs external control)",
+      "summary": "TFC 61% slowing (nominal p=0.008). cUHDRS 44% slowing, NOT significant (p=0.144), weaker than the 75-80% seen at 36 months. CSF NfL (nerve damage marker) near baseline. BLA rests on 36-month data.",
+      "sentiment": "mixed",
+      "source": "https://finviz.com/news/415282/uniqure-announces-third-quarter-2026-financial-results-and-provides-company-update"
+     },
+     "next_catalysts": [
+      {
+       "event": "US confirmatory trial screening starts (~200 pts, TFC at 36 mo)",
+       "timing": "by end of 2026"
+      },
+      {
+       "event": "FDA advisory committee (tentative, undated)",
+       "timing": "before PDUFA",
+       "guess": true
+      },
+      {
+       "event": "PDUFA date",
+       "timing": "2027-05-01"
+      }
+     ],
+     "nct_ids": [
+      "NCT04120493",
+      "NCT05243017"
+     ]
+    },
+    {
+     "drug": "AMT-260",
+     "target": "GRIK2 (AAV9 gene therapy)",
+     "indications": [
+      "Refractory mesial temporal lobe epilepsy"
+     ],
+     "phase": "Phase 1/2a",
+     "science": "Turns down a kainate receptor that keeps hippocampal circuits hyperexcitable in this form of epilepsy.",
+     "latest_readout": {
+      "date": "2026-06",
+      "summary": "3 of 6 low-dose pts had 79-100% seizure reduction at months 4-6. Very small n.",
+      "sentiment": "early positive"
+     },
+     "next_catalysts": [
+      {
+       "event": "Second cohort update",
+       "timing": "1H 2027"
+      }
+     ],
+     "nct_ids": [
+      "NCT06063850"
+     ]
+    },
+    {
+     "drug": "AMT-191",
+     "target": "GLA gene (AAV5 gene therapy)",
+     "indications": [
+      "Fabry disease"
+     ],
+     "phase": "Phase 1/2",
+     "science": "Gives liver cells a working copy of the enzyme Fabry patients lack.",
+     "latest_readout": {
+      "date": "2026-08",
+      "summary": "Dosing resumed after liver-enzyme elevations in two mid-dose pts resolved with immunosuppression.",
+      "sentiment": "watch"
+     },
+     "next_catalysts": [
+      {
+       "event": "All-cohort data",
+       "timing": "1H 2027"
+      }
+     ],
+     "nct_ids": [
+      "NCT06270316"
+     ]
+    }
+   ],
+   "regulatory": [
+    {
+     "drug": "AMT-130",
+     "event": "PDUFA, Huntington's disease (accelerated approval, Priority Review)",
+     "date": "2027-05-01",
+     "exact": true,
+     "status": "upcoming",
+     "source": "https://fiercebiotech.com/biotech/fda-grants-uniqure-review-its-huntingtons-drug-approval-would-be-defining-milestone"
+    }
+   ]
+  },
+  {
+   "ticker": "SNY",
+   "name": "Sanofi",
+   "cash_runway": "Large-cap; Dupixent Q3 2026 sales EUR 5.7B (+35%), loss of exclusivity 2031",
+   "programs": [
+    {
+     "drug": "Amlitelimab",
+     "target": "OX40 ligand (antibody)",
+     "indications": [
+      "Atopic dermatitis"
+     ],
+     "phase": "Discontinued in AD (Jul 2026); celiac Phase 2 continues",
+     "science": "Was meant to calm the T cells that keep eczema going by blocking the OX40 'keep fighting' signal. Phase 3 was positive but weaker than hoped, and Kaposi's sarcoma cases appeared, a concern also seen with Amgen's rocatinlimab.",
+     "latest_readout": {
+      "date": "2026-07-24",
+      "summary": "Shelved after benefit-risk review. This was the leading candidate to replace Dupixent.",
+      "sentiment": "negative"
+     },
+     "next_catalysts": [
+      {
+       "event": "Celiac Phase 2 data",
+       "timing": "end of 2026"
+      }
+     ],
+     "nct_ids": []
+    },
+    {
+     "drug": "Tolebrutinib",
+     "target": "BTK (oral, brain-penetrant)",
+     "indications": [
+      "Non-relapsing secondary progressive MS"
+     ],
+     "phase": "FDA complete response letter (Dec 2025)",
+     "science": "Aims at smoldering inflammation inside the brain from microglia and B cells, which current MS drugs barely touch. HERCULES delayed disability progression 31%, but the PPMS trial and two relapsing-MS trials failed.",
+     "latest_readout": {
+      "date": "2025-12-24",
+      "summary": "FDA CRL; Sanofi did not mention it on the Q3 2026 call.",
+      "sentiment": "negative"
+     },
+     "next_catalysts": [],
+     "nct_ids": []
+    },
+    {
+     "drug": "Duvakitug",
+     "target": "TL1A (antibody, with Teva)",
+     "indications": [
+      "Ulcerative colitis",
+      "Crohn's disease"
+     ],
+     "phase": "Phase 3",
+     "science": "TL1A drives both gut inflammation and scarring (fibrosis); blocking it may address both.",
+     "latest_readout": {
+      "date": "2026",
+      "summary": "Management says Phase 2 induction and maintenance were strong; no new numbers.",
+      "sentiment": "positive"
+     },
+     "next_catalysts": [
+      {
+       "event": "Phase 3 UC readout",
+       "timing": "2028"
+      }
+     ],
+     "nct_ids": [
+      "NCT07185009",
+      "NCT07812116"
+     ]
+    },
+    {
+     "drug": "Riliprubart",
+     "target": "Complement C1s (antibody)",
+     "indications": [
+      "CIDP"
+     ],
+     "phase": "Phase 3",
+     "science": "Blocks the start of the complement cascade, which damages the insulation (myelin) of peripheral nerves in CIDP. Being tested against IVIG, the standard of care.",
+     "latest_readout": null,
+     "next_catalysts": [
+      {
+       "event": "Phase 3 vs IVIG readout",
+       "timing": "2027"
+      }
+     ],
+     "nct_ids": [
+      "NCT06290128",
+      "NCT06290141"
+     ]
+    },
+    {
+     "drug": "Frexalimab",
+     "target": "CD40L (antibody)",
+     "indications": [
+      "Relapsing MS",
+      "Secondary progressive MS",
+      "Type 1 diabetes"
+     ],
+     "phase": "Phase 3",
+     "science": "Cuts the CD40/CD40L handshake between T cells and B cells without depleting them.",
+     "latest_readout": {
+      "date": "2026-10",
+      "summary": "Phase 3 fully enrolled; observation extended to gather enough events.",
+      "sentiment": "neutral"
+     },
+     "next_catalysts": [
+      {
+       "event": "Phase 3 MS readout",
+       "timing": "2028"
+      }
+     ],
+     "nct_ids": [
+      "NCT07412470",
+      "NCT06500702"
+     ]
+    }
+   ],
+   "regulatory": [
+    {
+     "drug": "Tzield (teplizumab)",
+     "event": "Approval decision for young children (target date Apr 29, 2026)",
+     "date": "2026-04-29",
+     "exact": true,
+     "status": "past"
+    },
+    {
+     "drug": "\u2014",
+     "event": "No upcoming US PDUFA date disclosed in the Q3 2026 release",
+     "date": null,
+     "status": "none"
+    }
+   ]
+  },
+  {
+   "ticker": "MRNA",
+   "name": "Moderna",
+   "cash_runway": "~ $9B liquidity expected at year-end 2026; 2026 revenue growth guided 15-25%",
+   "programs": [
+    {
+     "drug": "Intismeran autogene (mRNA-4157/V940), with Merck",
+     "target": "Individualized neoantigen therapy",
+     "indications": [
+      "Adjuvant high-risk melanoma",
+      "NSCLC",
+      "other tumors"
+     ],
+     "phase": "Phase 3 positive; filing preparation",
+     "science": "Each patient's tumor is sequenced, and up to 34 mutations unique to that tumor are encoded in a custom mRNA shot. It trains T cells to hunt leftover cancer cells, while Keytruda removes the brakes on those T cells.",
+     "latest_readout": {
+      "date": "2026-10",
+      "trial": "INTerpath-001 (ESMO 2026, NEJM)",
+      "summary": "With Keytruda vs Keytruda alone: recurrence or death -42% (HR 0.58), distant metastasis or death -38% (HR 0.62). Side effects mostly fever, injection-site pain, fatigue.",
+      "sentiment": "positive"
+     },
+     "next_catalysts": [
+      {
+       "event": "US/EU regulatory submissions",
+       "timing": "undated; likely 2027",
+       "guess": true
+      },
+      {
+       "event": "INTerpath-002 (NSCLC) and other Phase 3 readouts",
+       "timing": "undated"
+      }
+     ],
+     "nct_ids": [
+      "NCT05933577",
+      "NCT06077760",
+      "NCT06623422",
+      "NCT07513376"
+     ]
+    },
+    {
+     "drug": "mRNA-3927",
+     "target": "Propionyl-CoA carboxylase (PCCA/PCCB mRNA)",
+     "indications": [
+      "Propionic acidemia"
+     ],
+     "phase": "Registrational",
+     "science": "Children with propionic acidemia lack a liver enzyme that breaks down certain amino acids, so toxic acids build up and cause metabolic crises. Regular IV infusions of mRNA in lipid particles let the liver make the missing enzyme itself.",
+     "latest_readout": null,
+     "next_catalysts": [
+      {
+       "event": "Registrational readout",
+       "timing": "late 2026 (imminent)"
+      }
+     ],
+     "nct_ids": [
+      "NCT04159103",
+      "NCT05130437"
+     ]
+    },
+    {
+     "drug": "mRNA-2808",
+     "target": "mRNA-encoded T-cell engager, three myeloma antigens",
+     "indications": [
+      "Relapsed/refractory multiple myeloma"
+     ],
+     "phase": "Phase 1/2",
+     "science": "Instead of manufacturing a bispecific antibody, the patient's own cells are given mRNA to make one that links T cells to myeloma cells.",
+     "latest_readout": {
+      "date": "2026-11",
+      "summary": "Responses in 4 of 11 heavily pretreated patients.",
+      "sentiment": "early"
+     },
+     "next_catalysts": [
+      {
+       "event": "ASH oral presentation",
+       "timing": "2026-12-12"
+      }
+     ],
+     "nct_ids": [
+      "NCT07116616"
+     ]
+    },
+    {
+     "drug": "mRNA-1010 (mFLUSIVA) / mRNA-1083 (flu+COVID)",
+     "target": "Influenza hemagglutinin (+ SARS-CoV-2 spike)",
+     "indications": [
+      "Seasonal flu",
+      "Flu + COVID"
+     ],
+     "phase": "Approved (US Aug 2026 for flu; combo approved Canada/EU)",
+     "science": "Same mRNA platform as the COVID shot, encoding flu surface proteins; strains can be swapped quickly each season.",
+     "latest_readout": {
+      "date": "2026-11",
+      "summary": ">110k US doses in limited launch; broad launch 2027-28 season. Combo awaiting FDA refiling guidance.",
+      "sentiment": "positive"
+     },
+     "next_catalysts": [
+      {
+       "event": "FDA path for flu+COVID combo",
+       "timing": "undated"
+      }
+     ],
+     "nct_ids": []
+    },
+    {
+     "drug": "mRNA-1403",
+     "target": "Norovirus VLP",
+     "indications": [
+      "Norovirus"
+     ],
+     "phase": "Phase 3 (interim miss)",
+     "science": "Encodes norovirus capsid proteins to prevent gastroenteritis.",
+     "latest_readout": {
+      "date": "2026-11",
+      "summary": "Interim analysis did not meet early-success criteria; next steps pending FDA talks.",
+      "sentiment": "negative"
+     },
+     "next_catalysts": [],
+     "nct_ids": []
+    }
+   ],
+   "regulatory": [
+    {
+     "drug": "Intismeran autogene",
+     "event": "US/EU filings in preparation with Merck; no PDUFA yet",
+     "date": null,
+     "status": "none"
+    },
+    {
+     "drug": "mRNA-1010 (mFLUSIVA)",
+     "event": "FDA approved",
+     "date": "2026-08",
+     "status": "past"
+    }
+   ]
+  },
+  {
+   "ticker": "ARGX",
+   "name": "argenx",
+   "cash_runway": "$3.7B cash (Sep 30, 2026); profitable, Q3 net income $506M",
+   "regulatory": [
+    {
+     "drug": "Vyvgart / Vyvgart Hytrulo",
+     "event": "PDUFA, generalized myasthenia gravis in children (Priority Review)",
+     "date": "2027-02",
+     "exact": false,
+     "status": "upcoming",
+     "source": "https://chemxplore.com/news/argenx-third-quarter-2026-financial-results"
+    },
+    {
+     "drug": "Vyvgart",
+     "event": "sBLA submitted for ocular myasthenia gravis; date not disclosed",
+     "date": null,
+     "status": "none"
+    }
+   ],
+   "programs": [
+    {
+     "drug": "Efgartigimod (Vyvgart)",
+     "target": "FcRn (antibody fragment)",
+     "indications": [
+      "Generalized myasthenia gravis",
+      "CIDP",
+      "ITP (Japan)"
+     ],
+     "phase": "Approved",
+     "science": "Harmful autoantibodies are IgG, and the body normally recycles IgG through a receptor called FcRn so it lasts weeks. Blocking FcRn sends IgG, including the bad autoantibodies, to be destroyed instead, lowering them by about 60-80% without suppressing the rest of the immune system.",
+     "latest_readout": {
+      "date": "2026-10",
+      "trial": "Q3 2026 sales",
+      "summary": "Global net sales $1.7B, +54% year over year. IMNM sBLA (Hytrulo) on track for year-end 2026; autoinjector launch 2H 2027.",
+      "sentiment": "positive",
+      "source": "https://chemxplore.com/news/argenx-third-quarter-2026-financial-results"
+     },
+     "next_catalysts": [
+      {
+       "event": "PDUFA, pediatric gMG",
+       "timing": "Feb 2027"
+      },
+      {
+       "event": "IMNM sBLA submission",
+       "timing": "end of 2026"
+      }
+     ],
+     "nct_ids": []
+    },
+    {
+     "drug": "Empasiprubart",
+     "target": "Complement C2 (antibody)",
+     "indications": [
+      "Multifocal motor neuropathy",
+      "CIDP"
+     ],
+     "phase": "Phase 3",
+     "science": "Blocks C2, an early step in the complement cascade, which damages nerve fibers in MMN and CIDP. Acting upstream may protect nerves while sparing other immune defenses.",
+     "latest_readout": null,
+     "next_catalysts": [
+      {
+       "event": "EMPASSION Phase 3 topline in MMN",
+       "timing": "December 2026"
+      },
+      {
+       "event": "CIDP Phase 3 readouts (EMVIGORATE, EMNERGIZE)",
+       "timing": "2H 2027"
+      }
+     ],
+     "nct_ids": []
+    }
+   ]
+  },
+  {
+   "ticker": "SYRE",
+   "name": "Spyre Therapeutics",
+   "cash_runway": "Not checked for this update",
+   "regulatory": [
+    {
+     "drug": "\u2014",
+     "event": "No filings; all programs in Phase 2",
+     "date": null,
+     "status": "none"
+    }
+   ],
+   "programs": [
+    {
+     "drug": "SPY001 / SPY002 / SPY003 and combinations",
+     "target": "\u03b14\u03b27, TL1A, IL-23 (half-life-extended antibodies)",
+     "indications": [
+      "Ulcerative colitis"
+     ],
+     "phase": "Phase 2 (SKYLINE)",
+     "science": "Each antibody hits a proven IBD pathway: \u03b14\u03b27 stops immune cells from homing to the gut, TL1A drives inflammation and scarring, and IL-23 sustains the inflammatory T cells. Engineered to last longer, they can be dosed every few months, and Spyre is testing pairs of them together to beat any single drug.",
+     "latest_readout": {
+      "date": "2026-09-08",
+      "trial": "SKYLINE Part A, SPY003 (IL-23)",
+      "summary": "44 patients, 12 weeks: Robarts histology index -10.0 points (p<0.0001), clinical remission 20%, endoscopic improvement 30%. No drug-related serious side effects. SPY001 and SPY002 earlier showed -9.2 and -10.7.",
+      "sentiment": "positive",
+      "source": "https://www.sec.gov/Archives/edgar/data/1636282/0001636282-26-000113.txt"
+     },
+     "next_catalysts": [
+      {
+       "event": "SKYWAY SPY072 data in PsA and axSpA",
+       "timing": "4Q 2026"
+      },
+      {
+       "event": "SKYLINE Part B monotherapy and combination data",
+       "timing": "2027"
+      },
+      {
+       "event": "SKYLIGHT in hidradenitis suppurativa",
+       "timing": "late 2027 or early 2028"
+      }
+     ],
+     "nct_ids": []
+    }
+   ]
+  },
+  {
+   "ticker": "VRDN",
+   "name": "Viridian Therapeutics",
+   "cash_runway": "$955M (Sep 30, 2026); company says enough to reach profitability",
+   "regulatory": [
+    {
+     "drug": "Lumvoa (veligrotug)",
+     "event": "FDA approved for thyroid eye disease",
+     "date": "2026-06",
+     "status": "past",
+     "source": "https://www.hcplive.com/view/fda-approves-veligrotug-vvze-thyroid-eye-disease"
+    },
+    {
+     "drug": "Elegrobart",
+     "event": "BLA submission planned (PDUFA would follow about 8-12 months later)",
+     "date": "2027-Q1",
+     "exact": false,
+     "status": "filing"
+    }
+   ],
+   "programs": [
+    {
+     "drug": "Lumvoa (veligrotug) and elegrobart",
+     "target": "IGF-1R (antibodies)",
+     "indications": [
+      "Thyroid eye disease"
+     ],
+     "phase": "Approved (IV); BLA planned for subcutaneous",
+     "science": "In thyroid eye disease, autoantibodies stimulate cells behind the eye through the IGF-1R and TSH receptors, so tissue swells and pushes the eye forward. Blocking IGF-1R shrinks that tissue. Lumvoa does it with fewer infusions than Tepezza; elegrobart is an at-home monthly or bimonthly injection.",
+     "latest_readout": {
+      "date": "2026-11",
+      "trial": "Q3 2026 launch",
+      "summary": "$24.7M net revenue in the first launch quarter, over 100 patients on therapy; permanent J-code from Jan 1, 2027.",
+      "sentiment": "positive",
+      "source": "https://biospace.com/press-releases/viridian-therapeutics-reports-third-quarter-2026-financial-results-and-highlights-recent-business-progress"
+     },
+     "next_catalysts": [
+      {
+       "event": "Elegrobart BLA submission",
+       "timing": "Q1 2027"
+      },
+      {
+       "event": "VRDN-008 (FcRn) Phase 1 data",
+       "timing": "Q4 2026"
+      },
+      {
+       "event": "VRDN-292 (TSHR) Phase 1 start in Graves'",
+       "timing": "Q4 2026"
+      }
+     ],
+     "nct_ids": []
+    }
+   ]
+  },
+  {
+   "ticker": "IMVT",
+   "name": "Immunovant",
+   "cash_runway": "$722M (Sep 30, 2026); runway to potential Graves' launch",
+   "regulatory": [
+    {
+     "drug": "\u2014",
+     "event": "No filings yet; FDA talks on rheumatoid arthritis path later in 2026",
+     "date": null,
+     "status": "none"
+    }
+   ],
+   "programs": [
+    {
+     "drug": "IMVT-1402",
+     "target": "FcRn (antibody)",
+     "indications": [
+      "Graves' disease",
+      "Myasthenia gravis",
+      "Difficult-to-treat rheumatoid arthritis",
+      "CIDP"
+     ],
+     "phase": "Registrational",
+     "science": "Same idea as argenx's Vyvgart (block FcRn so harmful IgG autoantibodies are cleared), but given as a small under-the-skin injection that drives IgG lower, which may matter in diseases like Graves' where the autoantibody directly causes the disease.",
+     "latest_readout": {
+      "date": "2026-11",
+      "trial": "D2T RA, Period 2, week 28",
+      "summary": "600 mg ACR20 92.5% vs 75.6% placebo (p=0.014) met the primary goal; 300 mg did not beat placebo; secondary endpoints not significant. No serious side effects.",
+      "sentiment": "mixed",
+      "source": "https://finviz.com/news/418908/immunovant-provides-corporate-updates-and-reports-financial-results-for-the-quarter-ended-september-30-2026"
+     },
+     "next_catalysts": [
+      {
+       "event": "FDA feedback on RA registrational path",
+       "timing": "late 2026"
+      },
+      {
+       "event": "Graves' disease and myasthenia gravis registrational topline",
+       "timing": "2027"
+      },
+      {
+       "event": "CIDP registrational topline",
+       "timing": "2028"
+      }
+     ],
+     "nct_ids": []
+    }
+   ]
+  },
+  {
+   "ticker": "RXRX",
+   "name": "Recursion Pharmaceuticals",
+   "cash_runway": "~$749M pro forma (Sep 30, 2026 + Oct offering); runway into 2029",
+   "regulatory": [
+    {
+     "drug": "\u2014",
+     "event": "No filings; REC-4881 registrational path being set with FDA",
+     "date": null,
+     "status": "none"
+    }
+   ],
+   "programs": [
+    {
+     "drug": "Platform (Recursion OS)",
+     "target": "AI + automated cell imaging",
+     "indications": [
+      "Partnered with Sanofi (immunology) and Roche/Genentech (neuroscience, oncology)"
+     ],
+     "phase": "Discovery platform",
+     "science": "Robots photograph millions of human cells after switching off genes or adding compounds, and AI models learn which changes look alike. That map suggests which drugs might reverse a disease's signature, without needing a known target first.",
+     "latest_readout": {
+      "date": "2026-11",
+      "trial": "Partnerships",
+      "summary": "Sanofi optioned its first candidate, an oral dual-target immunology drug ($10M milestone; $144M received to date). Genentech exercised its first neuroscience target option.",
+      "sentiment": "positive"
+     },
+     "next_catalysts": [
+      {
+       "event": "Sanofi candidate enters Phase 1",
+       "timing": "2027"
+      }
+     ],
+     "nct_ids": []
+    },
+    {
+     "drug": "REC-4881",
+     "target": "MEK1/2 (oral)",
+     "indications": [
+      "Familial adenomatous polyposis"
+     ],
+     "phase": "Phase 2; registrational trial planned",
+     "science": "FAP patients grow hundreds of gut polyps that turn cancerous. Recursion's imaging screen found that MEK inhibition reverses the cell signature of the APC mutation behind FAP.",
+     "latest_readout": {
+      "date": "2026-11-02",
+      "trial": "TUPELO Phase 2",
+      "summary": "87% of patients had less total polyp burden, median -47% at 12 weeks; effect largely held 12 weeks after stopping. Grade 3 side effects in 15%.",
+      "sentiment": "positive",
+      "source": "https://finviz.com/news/413647/recursion-reports-third-quarter-2026-financial-results-and-extends-cash-runway-highlights-positive-clinical-data-in-rec-4881-and-rec-1245-sanofi-development-candidate-option-and-appointment-of-fred-hassan-as-chair"
+     },
+     "next_catalysts": [
+      {
+       "event": "Registrational trial starts",
+       "timing": "2H 2027"
+      }
+     ],
+     "nct_ids": []
+    },
+    {
+     "drug": "REC-1245",
+     "target": "RBM39 (oral molecular glue degrader)",
+     "indications": [
+      "Endometrial and other solid tumors"
+     ],
+     "phase": "Phase 1",
+     "science": "Degrades a splicing protein that some tumors depend on, a synthetic-lethal weakness flagged by Recursion's maps.",
+     "latest_readout": {
+      "date": "2026-11-02",
+      "trial": "DAHLIA Phase 1",
+      "summary": "3 partial responses and 92% disease control at 45 mg or more in heavily pretreated patients.",
+      "sentiment": "early positive"
+     },
+     "next_catalysts": [
+      {
+       "event": "Endometrial expansion data",
+       "timing": "2H 2027"
+      }
+     ],
+     "nct_ids": []
+    }
+   ]
+  },
+  {
+   "ticker": "SDGR",
+   "name": "Schr\u00f6dinger",
+   "cash_runway": "$373M (Sep 30, 2026); software revenue $38.2M in Q3",
+   "regulatory": [
+    {
+     "drug": "Zasocitinib (Takeda; co-invented by Schr\u00f6dinger and Nimbus)",
+     "event": "Partner's PDUFA, plaque psoriasis (Priority Review)",
+     "date": "2027-03",
+     "exact": false,
+     "status": "upcoming",
+     "note": "Schr\u00f6dinger's direct economics from approval are not disclosed",
+     "guess": true,
+     "source": "https://pharmaphorum.com/news/fda-decide-takedas-psoriasis-blockbuster-hope-q1"
+    }
+   ],
+   "programs": [
+    {
+     "drug": "Computational platform",
+     "target": "Physics-based modeling + machine learning",
+     "indications": [
+      "Software for pharma and materials"
+     ],
+     "phase": "Commercial",
+     "science": "Instead of only learning from past data, Schr\u00f6dinger simulates how a molecule physically binds its target (free-energy calculations), then uses machine learning to search billions of designs. Pharma pays for the software; Schr\u00f6dinger also uses it for its own drugs.",
+     "latest_readout": {
+      "date": "2026-11",
+      "trial": "Q3 2026",
+      "summary": "Revenue $64.5M (+19%); 2026 ACV and drug-discovery revenue guidance raised.",
+      "sentiment": "positive",
+      "source": "https://biospace.com/press-releases/schrodinger-reports-third-quarter-2026-financial-results"
+     },
+     "next_catalysts": [],
+     "nct_ids": []
+    },
+    {
+     "drug": "SGR-1505",
+     "target": "MALT1 (oral inhibitor)",
+     "indications": [
+      "B-cell lymphomas"
+     ],
+     "phase": "Phase 1",
+     "science": "MALT1 is an enzyme that keeps a survival signal switched on in some lymphomas; blocking it can starve those cancer cells.",
+     "latest_readout": null,
+     "next_catalysts": [
+      {
+       "event": "Updated Phase 1 data, ASH oral session",
+       "timing": "2026-12-12"
+      }
+     ],
+     "nct_ids": []
+    }
+   ]
+  }
+ ]
 }
