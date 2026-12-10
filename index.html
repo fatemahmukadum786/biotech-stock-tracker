@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biotech pitch tracker</title>
-<meta name="claude:search" content="An interactive biotech stock tracker: a watchlist with recent prices and 52-week ranges, pins, and private research notes for each stock. Each stock opens a panel of clinical trial updates with plain-language science summaries, upcoming catalysts, FDA PDUFA dates, and which hedge funds hold it in shares, puts or calls according to SEC 13F filings. Like a personal equity research notebook or a stock screener for drug developers.">
+<meta name="claude:search" content="An interactive biotech stock tracker: a watchlist with recent prices and 52-week ranges, pins, and private research notes for each stock. Each stock opens a panel of clinical trial updates with plain-language science summaries, upcoming catalysts, FDA PDUFA dates, and which hedge funds hold it in shares, puts or calls according to SEC 13F filings, with flags for possible takeover signals such as 13D stakes, specialist fund buying and unusual options activity. Like a personal equity research notebook or a stock screener for drug developers.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +61,8 @@ textarea{width:100%;min-height:260px;padding:12px;border-radius:8px;border:1px s
 .opt{font-size:12px;font-weight:700;padding:0 6px;border-radius:4px;white-space:nowrap;border:1px solid currentColor}.opt.put{color:var(--dn)}.opt.call{color:var(--up)}
 .sec{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 6px;white-space:nowrap}
 .filt{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.filt button{min-height:36px;font-size:14px}.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flags{display:flex;flex-wrap:wrap;gap:6px}.flag{font-size:13px;padding:2px 8px;border-radius:6px;border:1px solid var(--acc);color:light-dark(#b33600,#ff8a4c);font-weight:500;max-width:100%}
+.tells td:first-child{font-weight:700}.tells td{font-size:14px}
 .reg{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:12px}.reg li{margin:4px 0}.reg ul{margin:0;padding-left:18px}
 .empty{color:var(--mute);padding:12px 0}
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
@@ -89,6 +91,15 @@ footer{font-size:13px;color:var(--mute)}
 <section class="band det" id="det"><div class="wrap" id="detw"></div></section>
 
 <section class="band"><div class="wrap">
+  <h2>Takeover tells</h2>
+  <p class="sub" style="margin:0 0 14px">Three things that often come before a biotech takeout: specialist funds building stakes in small and mid caps, 5%+ holders filing a 13D (active intent) instead of a passive 13G, and option positions or unusual option volume. None of these predicts a deal by itself.</p>
+  <div class="scroll"><table class="stack tells" id="tells"></table></div>
+  <h3 style="margin-top:28px">Specialist fund moves across their whole book (RTW, Commodore, Q3 2026)</h3>
+  <p class="sm" id="snote"></p>
+  <div class="scroll"><table class="stack" id="smoves"></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
   <div class="two">
     <div>
       <div class="top" style="align-items:center"><h2 style="margin:0">Fund holdings, Q3 2026 13F</h2>
@@ -110,7 +121,7 @@ const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,max
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const ISSUER={KYMR:'KYMERA',QURE:'UNIQURE',SNY:'SANOFI',MRNA:'MODERNA'};
 const LSKEY='btTracker.v1';
-let sector='All',prices=[],trials={},holds=[],sel=null,tab='trials',state={},mode='loading',db=null,fund='RTW';
+let sector='All',sig=null,prices=[],trials={},holds=[],sel=null,tab='trials',state={},mode='loading',db=null,fund='RTW';
 const saveTimers={};
 
 function load(){try{return JSON.parse(localStorage.getItem(LSKEY))||{}}catch{return{}}}
@@ -144,11 +155,35 @@ function posSummary(list){const by={};for(const h of list){(by[h.fund]=by[h.fund
     return parts.length?{f,html:`<span class="chip">${esc(f)}: ${parts.join(' ')}</span>`}:null}).filter(Boolean)}
 const pinSvg='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg>';
 
-function renderFilt(){const secs=['All',...new Set(prices.map(p=>p.sector).filter(Boolean))];if(Object.values(state).some(d=>d.custom))secs.push('Added by you');
+const yearAgo=()=>{const n=new Date();n.setFullYear(n.getFullYear()-1);return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`};
+function specMoves(s){const th=sig?.thresholds||{specialist_add_pct:25};const F=sig?.specialist_funds||['RTW','Commodore'];
+  return holdersOf(s).filter(h=>F.includes(h.fund)&&!h.putcall&&h.sh_q3>0&&(h.sh_q2==0||(h.sh_q3/h.sh_q2-1)*100>=th.specialist_add_pct))}
+function flags(s){const out=[];if(!sig)return out;const th=sig.thresholds,ya=yearAgo();
+  for(const f of (sig.filings[s.ticker]||[]).filter(f=>/13D/.test(f.form)&&f.date>=ya&&(f.pct==null||f.pct>=5)))out.push({k:'13d',t:`13D: ${f.filer}${f.pct!=null?' '+f.pct+'%':''}`});
+  const big=(sig.filings[s.ticker]||[]).filter(f=>/13G/.test(f.form)&&f.specialist&&f.date>=ya&&(f.pct==null||f.pct>=5));const names=[...new Set(big.map(f=>f.filer))];
+  if(names.length)out.push({k:'13g',t:`${names.length} specialist 5%+ holder${names.length>1?'s':''}`});
+  if(s.mkt_cap_b==null||s.mkt_cap_b<th.small_cap_b)for(const h of specMoves(s))out.push({k:'spec',t:`${h.fund} ${h.sh_q2==0?'new stake':'added '+fmt((h.sh_q3/h.sh_q2-1)*100,0)+'%'}`});
+  const o=sig.options[s.ticker];if(o&&o.avg30&&o.vol/o.avg30>=th.unusual_volume_x)out.push({k:'opt',t:`Option volume ${fmt(o.vol/o.avg30,1)}x avg${o.pc_vol>=1.5?', put-heavy':o.pc_vol<=0.3?', call-heavy':''}`});
+  const op=holdersOf(s).filter(h=>/^(Put|Call)$/.test(h.putcall)&&h.sh_q3>0&&h.sh_q2==0);for(const h of op)out.push({k:'13fopt',t:`${h.fund} new ${h.putcall.toLowerCase()}s`});
+  return out}
+function renderTells(){if(!sig){$('tells').innerHTML='<tr><td class="empty">Signal data did not load.</td></tr>';return}
+  const list=stocks().filter(s=>!s.custom);
+  $('tells').innerHTML=`<thead><tr><th>Stock</th><th>13D and large holders</th><th>Specialist 13F moves</th><th>Options</th><th class="n">Flags</th></tr></thead><tbody>${list.map(s=>{const fl=flags(s),ya=yearAgo(),fs=(sig.filings[s.ticker]||[]).filter(f=>f.date>=ya);
+    const d13=fs.filter(f=>/13D/.test(f.form)).map(f=>`<b>13D</b> ${esc(f.filer)}${f.pct!=null?' '+esc(f.pct)+'%':''}${f.pct!=null&&f.pct<5?' <span class="sm">(dropped below 5%)</span>':''} <span class="sm">${esc(f.date)}</span>`);
+    const g=fs.filter(f=>/13G/.test(f.form)&&f.specialist).map(f=>`${esc(f.filer)}${f.pct!=null?' '+esc(f.pct)+'%':''}`);
+    const sm=holdersOf(s).filter(h=>(sig.specialist_funds||[]).includes(h.fund)&&!h.putcall).map(h=>`${esc(h.fund)} ${chg(h)}`);
+    const o=sig.options[s.ticker];const opr=holdersOf(s).filter(h=>/^(Put|Call)$/.test(h.putcall)&&h.sh_q3>0);const op=[...new Set(opr.map(h=>h.fund))].map(fd=>`${esc(fd)} ${opr.filter(h=>h.fund===fd).map(h=>`<span class="opt ${h.putcall.toLowerCase()}">${esc(h.putcall.toLowerCase())}s ${fmt(h.sh_q3,0)} sh</span>`).join(' ')}`);
+    const ov=o?`${fmt(o.vol,0)} contracts vs ${fmt(o.avg30,0)} avg (${fmt(o.vol/o.avg30,1)}x), put/call ${fmt(o.pc_vol,2)} <span class="sm">${esc(o.date)}</span>`:'';
+    return `<tr><td>${esc(s.ticker)}</td><td>${[...d13,g.length?'Specialist 13G: '+g.join(', '):''].filter(Boolean).join('<br>')||'<span class="sm">None in the last year</span>'}</td><td>${sm.join('<br>')||'<span class="sm">Not held</span>'}${s.mkt_cap_b!=null&&s.mkt_cap_b>=sig.thresholds.small_cap_b?' <span class="sm">(over $'+sig.thresholds.small_cap_b+'B cap, not flagged)</span>':''}</td><td>${[op.join(' '),ov].filter(Boolean).join('<br>')}</td><td class="n">${fl.length?`<span class="pdb">${fl.length}</span>`:'—'}</td></tr>`}).join('')}</tbody>`;
+  const F=sig.specialist_funds;const mv=holds.filter(h=>F.includes(h.fund)&&!h.putcall&&h.sh_q3>0&&(h.sh_q2==0||(h.sh_q3/h.sh_q2-1)*100>=sig.thresholds.specialist_add_pct)).sort((a,b)=>b.val_q3-a.val_q3).slice(0,20);
+  const watch=list.map(issuerKey);
+  $('snote').textContent=`New positions and stakes raised ${sig.thresholds.specialist_add_pct}% or more in shares. Market caps are only checked for watchlist names.`;
+  $('smoves').innerHTML=`<thead><tr><th>Fund</th><th>Issuer</th><th class="n">Value Q3</th><th class="n">Change in shares</th></tr></thead><tbody>${mv.map(h=>`<tr><td>${esc(h.fund)}</td><td>${esc(h.issuer)}${watch.some(k=>k&&h.issuer.startsWith(k))?' <span class="chip n">watchlist</span>':''}</td><td class="n">$${fmt(h.val_q3,1)}M</td><td class="n">${chg(h)}</td></tr>`).join('')}</tbody>`}
+function renderFilt(){const secs=['All','With takeover tells',...new Set(prices.map(p=>p.sector).filter(Boolean))];if(Object.values(state).some(d=>d.custom))secs.push('Added by you');
   $('filt').innerHTML=secs.map(x=>`<button data-sec="${esc(x)}" aria-pressed="${sector===x}">${esc(x)}</button>`).join('')}
 function renderGrid(){
   renderFilt();
-  const list=stocks().filter(s=>sector==='All'||(sector==='Added by you'?s.custom:s.sector===sector)||state[s.ticker]?.pinned);
+  const list=stocks().filter(s=>sector==='All'||(sector==='With takeover tells'&&flags(s).length)||(sector==='Added by you'?s.custom:s.sector===sector)||state[s.ticker]?.pinned);
   $('grid').innerHTML=list.map(s=>{
     const st=state[s.ticker]||{},pin=!!st.pinned;
     let px='<div class="sm">No price data yet. Ask Claude to add it.</div>',sc='';
@@ -162,7 +197,7 @@ function renderGrid(){
     return `<article class="card${sel===s.ticker?' sel':''}" tabindex="0" data-t="${esc(s.ticker)}" aria-label="${esc(s.name)}">
       <div class="hd"><div><div class="tk">${esc(s.ticker)}</div><div class="nm">${esc(s.name)}${s.sector?` <span class="sec">${esc(s.sector)}</span>`:''}</div></div>
       <button class="pin" data-pin="${esc(s.ticker)}" aria-pressed="${pin}" aria-label="${pin?'Unpin':'Pin'} ${esc(s.ticker)}" ${mode==='loading'?'disabled':''}>${pinSvg}</button></div>
-      ${px}${sc}${pd}${chips?`<div class="chips">${chips}</div>`:''}
+      ${px}${sc}${pd}${(()=>{const f=flags(s);return f.length?`<div class="flags">${f.map(x=>`<span class="flag">${esc(x.t)}</span>`).join('')}</div>`:''})()}${chips?`<div class="chips">${chips}</div>`:''}
       ${nc?`<div class="nextc"><span class="lab">Next:</span> ${esc(nc.event)} <span class="sm">(${esc(nc.timing)})</span></div>`:''}
       ${st.note?`<div class="sm">Note updated ${esc(new Date(st.updatedAt).toLocaleDateString())}</div>`:''}
     </article>`}).join('');
@@ -171,7 +206,7 @@ function renderGrid(){
 function renderDetail(){
   const s=stocks().find(x=>x.ticker===sel);
   if(!s){$('detw').innerHTML='<p class="empty">Pick a stock above to see its trials, fund holders and your notes.</p>';return}
-  const tabs=[['trials','Trials and science'],['funds','Fund holders'],['notes','My notes']];
+  const tabs=[['trials','Trials and science'],['funds','Fund holders'],['tells','Takeover tells'],['notes','My notes']];
   let body='';
   if(tab==='trials'){
     const c=trials[s.ticker];
@@ -187,6 +222,12 @@ function renderDetail(){
     body=!h.length?'<p class="empty">None of the followed funds (RTW, Commodore, Millennium) reported this stock in Q2 or Q3 2026.</p>':
       `<div class="scroll"><table class="stack"><thead><tr><th>Fund</th><th>Type</th><th class="n">Shares Q3</th><th class="n">Shares Q2</th><th class="n">Change</th><th class="n">Value Q3</th></tr></thead><tbody>${h.map(x=>`<tr><td>${esc(x.fund)}</td><td>${x.putcall?`<span class="opt ${esc(x.putcall.toLowerCase())}">${esc(x.putcall)}s</span>`:'Shares'}</td><td class="n">${fmt(x.sh_q3,0)}</td><td class="n">${fmt(x.sh_q2,0)}</td><td class="n">${chg(x)}</td><td class="n">$${fmt(x.val_q3,1)}M</td></tr>`).join('')}</tbody></table></div>
       <p class="sm">For puts and calls, 13F reports the shares underlying the options and their market value (notional exposure), not what was paid for them. 13F doesn't show strikes or expiries, and a put can be a hedge on a share position rather than a bearish bet. For convertible notes the share columns hold principal in dollars.</p>`;
+  }else if(tab==='tells'){
+    const fs=sig?.filings[s.ticker]||[];const o=sig?.options[s.ticker];const fl=flags(s);
+    body=`${fl.length?`<div class="flags" style="margin-bottom:14px">${fl.map(x=>`<span class="flag">${esc(x.t)}</span>`).join('')}</div>`:'<p class="empty">No takeover tells flagged right now.</p>'}
+    <h3>Schedule 13D and 13G filings since mid-2025</h3><p class="sm">13D = 5%+ holder who may seek to influence the company. 13G = passive 5%+ holder. "/A" is an amendment. ${esc(sig?.filings_source||'')}</p>
+    ${fs.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Form</th><th>Filer</th><th class="n">Owns</th><th>Note</th></tr></thead><tbody>${fs.map(f=>`<tr><td>${esc(f.date)}</td><td>${/13D/.test(f.form)?'<b>'+esc(f.form)+'</b>':esc(f.form)}</td><td>${esc(f.filer)}${f.specialist?' <span class="chip">specialist</span>':''}</td><td class="n">${f.pct!=null?esc(f.pct)+'%':''}</td><td>${esc(f.note||'')} ${safeUrl(f.url)?`<a href="${esc(f.url)}" target="_blank" rel="noopener">Filing</a>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">None found.</p>'}
+    ${o?`<h3 style="margin-top:18px">Option activity snapshot (${esc(o.date)})</h3><p>${fmt(o.vol,0)} contracts traded vs a 30-day average of ${fmt(o.avg30,0)} (${fmt(o.vol/o.avg30,1)}x). Put/call volume ${fmt(o.pc_vol,2)}; open interest ${fmt(o.oi,0)} contracts, put/call ${fmt(o.pc_oi,2)}; 30-day implied volatility ${fmt(o.iv,1)}%.</p><p class="sm">${esc(sig.options_source)}</p>`:''}`;
   }else{
     const st=state[s.ticker]||{};
     body=`<label class="lab" for="note">Research notes on ${esc(s.name)}</label>
@@ -247,12 +288,13 @@ async function connect(){
     ()=>{clearTimeout(to);if(mode==='loading'){mode='local';state=load();setStatus();renderAll()}});
 }
 
+fetch('data/signals.json').then(r=>r.json()).then(j=>{sig=j;renderGrid();renderTells();if(tab==='tells')renderDetail()}).catch(()=>{renderTells()});
 Promise.all([fetch('data/prices.json').then(r=>r.json()),fetch('data/trials.json').then(r=>r.json()),fetch('data/holdings.csv').then(r=>r.text())]).then(([p,t,csv])=>{
   prices=p.stocks;window._asof=p.as_of;for(const c of t.companies)trials[c.ticker]=c;
   const [hd,...rows]=csv.trim().split(/\r?\n/);const keys=hd.split(',').map(k=>k.replace(/_musd$/,''));
   holds=rows.map(r=>{const v=r.split(','),o={};keys.forEach((k,i)=>o[k]=/^(val|sh)_/.test(k)?+v[i]||0:v[i]);if(!o.putcall&&/[A-Z]/.test(String(o.cusip||'').slice(6,8)))o.putcall='Convertible';return o});
   const funds=[...new Set(holds.map(h=>h.fund))];$('fsel').innerHTML=funds.map(f=>`<option>${esc(f)}</option>`).join('');fund=funds[0];
-  sel=prices[0]?.ticker;setStatus();renderAll();renderCal();
+  sel=prices[0]?.ticker;setStatus();renderAll();renderCal();if(sig)renderTells();
   $('foot').textContent=`Prices: ${p.source} 13F data: SEC EDGAR, quarters ending Jun 30 and Sep 30, 2026. Trials: briefing as of ${t.as_of}. Prices are delayed snapshots, not live quotes. Not investment advice.`;
   connect();
 }).catch(()=>{$('status').textContent='Could not load the data files. Try reloading the page.'});
