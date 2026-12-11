@@ -1,4 +1,4 @@
-# Biotech pitch tracker
+# Biotech Bites
 
 A single-page tracker for a biotech watchlist: delayed prices and 52-week ranges, pins, per-stock research notes, clinical trial briefings with plain-language science, and hedge fund positions from SEC 13F filings (RTW, Commodore, Millennium).
 
