@@ -13,3 +13,13 @@ It is published as a Claude artifact. There, pins and notes save to your account
 Run locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
 
 Not investment advice.
+
+## Publishing on GitHub Pages
+
+The site is static (no build step). `.nojekyll` tells Pages to serve files as they are.
+
+1. Settings → Pages → Build and deployment → Source: **Deploy from a branch**, Branch: **main**, folder **/ (root)** → Save.
+2. After a minute the site is at `https://<user>.github.io/biotech-stock-tracker/`.
+
+GitHub Pages for a private repository needs a paid plan (GitHub Pro or Team). Either way, the published site itself is public.
+On the Pages site, pins and notes are saved in your browser only (localStorage); they are never written to the repo.
