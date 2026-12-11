@@ -89,8 +89,10 @@ textarea{width:100%;min-height:260px;padding:12px;border-radius:8px;border:1px s
 .scroll{overflow-x:auto}
 .per{margin:0;padding:8px 14px;font-size:13px;color:var(--mute);font-weight:600;background:var(--ph);border-bottom:1px solid var(--line)}
 .ci{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:9px 14px;border-bottom:1px solid var(--line)}
-.ci .tkb{font-weight:700;background:none;border:0;padding:0;min-height:0;text-align:left;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px;font-size:14px}
+.tkb,.ci .tkb{font-weight:700;background:none;border:0;padding:0;min-height:0;text-align:left;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px;font-size:14px}
 .ci.pd{background:var(--accbg)}
+.thought{padding:14px;border-bottom:1px solid var(--line)}.thought:last-child{border-bottom:0}.thought p{margin:6px 0;max-width:75ch}
+.stance{font-size:11.5px;font-weight:600;padding:0 7px;border-radius:4px;border:1px solid currentColor;white-space:nowrap}.stance.bull{color:var(--up)}.stance.bear{color:var(--dn)}.stance.watch{color:var(--acc)}
 .foot{font-size:12.5px;color:var(--mute);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 #det{scroll-margin-top:70px}
 @media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}
@@ -105,6 +107,7 @@ textarea{width:100%;min-height:260px;padding:12px;border-radius:8px;border:1px s
  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
 </svg>
 <div class="shell">
@@ -115,6 +118,7 @@ textarea{width:100%;min-height:260px;padding:12px;border-radius:8px;border:1px s
   <a href="#stocks" data-v="stocks"><svg><use href="#i-stock"/></svg>Stocks</a>
   <a href="#funds" data-v="funds"><svg><use href="#i-fund"/></svg>Funds</a>
   <a href="#catalysts" data-v="catalysts"><svg><use href="#i-cal"/></svg>Catalysts</a>
+  <a href="#thoughts" data-v="thoughts"><svg><use href="#i-pen"/></svg>Thoughts</a>
   <div class="grp wl">Watchlist</div>
   <div class="wl" id="wl"></div>
   <div class="stamp" id="stamp">Loading…</div>
@@ -160,6 +164,21 @@ textarea{width:100%;min-height:260px;padding:12px;border-radius:8px;border:1px s
     <div class="row" style="margin:0"><select id="csel" aria-label="Stock"><option value="">All stocks</option></select><select id="ctyp" aria-label="Type"><option value="">All catalysts</option><option value="pdufa">PDUFA dates only</option></select></div></div>
     <div id="cal"></div></section>
 </div>
+<div data-view="thoughts" hidden>
+  <h1><svg><use href="#i-pen"/></svg>Thoughts</h1>
+  <p class="sub">Published takes on the watchlist. These are public; private research notes stay in each stock's "My notes" tab and are never posted here.</p>
+  <section class="panel"><div class="ph"><h2>Latest thoughts</h2><select id="tsel" aria-label="Stock"><option value="">All stocks</option></select></div>
+    <div id="tlist"></div></section>
+  <details class="panel" id="twrite"><summary class="ph" style="cursor:pointer"><h2>Write a thought</h2><span class="sm">Publishes by adding it to data/thoughts.json on GitHub</span></summary>
+    <form class="pb" id="tform">
+      <div class="row" style="margin:0 0 10px"><select id="tt" aria-label="Stock" required></select><select id="ts" aria-label="Stance"><option value="bull">Bullish</option><option value="bear">Bearish</option><option value="watch">Watching</option></select><input id="th" placeholder="Headline" maxlength="120" required aria-label="Headline" style="flex:1;min-width:12em"></div>
+      <textarea id="tb" placeholder="Your take. Blank lines start new paragraphs." required aria-label="Thought" style="min-height:160px"></textarea>
+      <div class="row"><button class="pri">Prepare to publish</button><span class="sm" id="tmsg"></span></div>
+      <div id="tout" hidden><p class="sm" style="margin:12px 0 6px">1. Copy this entry. 2. Open the file on GitHub, paste it as the first item inside the [ ] (add a comma after it if other entries follow), and commit. The site updates in about a minute.</p>
+        <pre id="tjson" style="background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px;white-space:pre-wrap;font-size:13px"></pre>
+        <div class="row"><button type="button" id="tcopy">Copy entry</button><a href="https://github.com/fatemahmukadum786/biotech-stock-tracker/edit/main/data/thoughts.json" target="_blank" rel="noopener">Open thoughts.json on GitHub</a></div></div>
+    </form></details>
+</div>
 <p class="foot" id="foot">Prices are delayed snapshots, not live quotes. 13F filings show positions at quarter end and are filed up to 45 days later. Not investment advice.</p>
 </main>
 </div>
@@ -173,7 +192,7 @@ const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,max
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 const ISSUER={KYMR:'KYMERA',QURE:'UNIQURE',SNY:'SANOFI',MRNA:'MODERNA'};
 const LSKEY='btTracker.v1';
-let sector='All',sig=null,prices=[],trials={},holds=[],sel=null,tab='trials',state={},mode='loading',db=null,fund='RTW';
+let sector='All',thoughts=[],sig=null,prices=[],trials={},holds=[],sel=null,tab='trials',state={},mode='loading',db=null,fund='RTW';
 const saveTimers={};
 
 function load(){try{return JSON.parse(localStorage.getItem(LSKEY))||{}}catch{return{}}}
@@ -231,10 +250,16 @@ function renderTells(){if(!sig){$('tells').innerHTML='<tr><td class="empty">Sign
   const watch=list.map(issuerKey);
   $('snote').textContent=`New positions and stakes raised ${sig.thresholds.specialist_add_pct}% or more in shares. Market caps are only checked for watchlist names.`;
   $('smoves').innerHTML=`<thead><tr><th>Fund</th><th>Issuer</th><th class="n">Value Q3</th><th class="n">Change in shares</th></tr></thead><tbody>${mv.map(h=>`<tr><td>${esc(h.fund)}</td><td>${esc(h.issuer)}${watch.some(k=>k&&h.issuer.startsWith(k))?' <span class="chip n">watchlist</span>':''}</td><td class="n">$${fmt(h.val_q3,1)}M</td><td class="n">${chg(h)}</td></tr>`).join('')}</tbody>`}
+const STANCE={bull:'Bullish',bear:'Bearish',watch:'Watching'};
+function thoughtHtml(x,showTk=true){return `<article class="thought"><div class="sm">${showTk?`<button class="tkb" data-go="${esc(x.ticker)}" style="font-size:14px;color:var(--ink)">${esc(x.ticker)}</button> · `:''}${esc(x.date)} ${STANCE[x.stance]?`<span class="stance ${esc(x.stance)}">${STANCE[x.stance]}</span>`:''}</div><h3 style="margin-top:4px">${esc(x.title)}</h3>${String(x.body||'').split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</article>`}
+function renderThoughts(){const f=$('tsel').value;const l=thoughts.filter(x=>!f||x.ticker===f).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  $('tlist').innerHTML=l.map(x=>thoughtHtml(x)).join('')||`<p class="empty" style="padding:14px">No thoughts published yet${f?' for '+esc(f):''}. Use "Write a thought" below to post the first one.</p>`;
+  const opts=stocks().map(s=>`<option>${esc(s.ticker)}</option>`).join('');if(!$('tt').options.length)$('tt').innerHTML=opts;
+  if($('tsel').options.length<2)$('tsel').innerHTML='<option value="">All stocks</option>'+opts}
 function renderFilt(){const secs=['All','With takeover tells',...new Set(prices.map(p=>p.sector).filter(Boolean))];if(Object.values(state).some(d=>d.custom))secs.push('Added by you');
   $('filt').innerHTML=secs.map(x=>`<button data-sec="${esc(x)}" aria-pressed="${sector===x}">${esc(x)}</button>`).join('')}
 function renderSide(){const l=stocks();
-  $('wl').innerHTML=l.map(s=>{const ch=s.price!=null?(s.price/s.prev_close-1)*100:null;return `<a href="#stocks" data-go="${esc(s.ticker)}"${sel===s.ticker&&!location.hash.match(/funds|catalysts/)?' aria-current="page"':''}>${state[s.ticker]?.pinned?'★ ':''}${esc(s.ticker)}${ch!=null?`<span class="q ${ch>=0?'up':'dn'}">${ch>=0?'+':'−'}${fmt(Math.abs(ch),1)}%</span>`:''}</a>`}).join('');
+  $('wl').innerHTML=l.map(s=>{const ch=s.price!=null?(s.price/s.prev_close-1)*100:null;return `<a href="#stocks" data-go="${esc(s.ticker)}"${sel===s.ticker&&!location.hash.match(/funds|catalysts|thoughts/)?' aria-current="page"':''}>${state[s.ticker]?.pinned?'★ ':''}${esc(s.ticker)}${ch!=null?`<span class="q ${ch>=0?'up':'dn'}">${ch>=0?'+':'−'}${fmt(Math.abs(ch),1)}%</span>`:''}</a>`}).join('');
   $('ql').innerHTML=l.map(s=>`<option value="${esc(s.ticker)}">${esc(s.name)}</option>`).join('')+Object.values(trials).flatMap(c=>c.programs.map(p=>`<option value="${esc(p.drug)}">${esc(c.ticker)}</option>`)).join('')}
 function renderGrid(){
   renderFilt();renderSide();
@@ -261,7 +286,7 @@ function renderGrid(){
 function renderDetail(){
   const s=stocks().find(x=>x.ticker===sel);
   if(!s){$('detw').innerHTML='<p class="empty">Pick a stock above to see its trials, fund holders and your notes.</p>';return}
-  const tabs=[['trials','Trials and science'],['funds','Fund holders'],['tells','Takeover tells'],['notes','My notes']];
+  const tabs=[['trials','Trials and science'],['funds','Fund holders'],['tells','Takeover tells'],['thoughts','Thoughts'],['notes','My notes (private)']];
   let body='';
   if(tab==='trials'){
     const c=trials[s.ticker];
@@ -277,6 +302,9 @@ function renderDetail(){
     body=!h.length?'<p class="empty">None of the followed funds (RTW, Commodore, Millennium) reported this stock in Q2 or Q3 2026.</p>':
       `<div class="scroll"><table class="stack"><thead><tr><th>Fund</th><th>Type</th><th class="n">Shares Q3</th><th class="n">Shares Q2</th><th class="n">Change</th><th class="n">Value Q3</th></tr></thead><tbody>${h.map(x=>`<tr><td>${esc(x.fund)}</td><td>${x.putcall?`<span class="opt ${esc(x.putcall.toLowerCase())}">${esc(x.putcall)}s</span>`:'Shares'}</td><td class="n">${fmt(x.sh_q3,0)}</td><td class="n">${fmt(x.sh_q2,0)}</td><td class="n">${chg(x)}</td><td class="n">$${fmt(x.val_q3,1)}M</td></tr>`).join('')}</tbody></table></div>
       <p class="sm">For puts and calls, 13F reports the shares underlying the options and their market value (notional exposure), not what was paid for them. 13F doesn't show strikes or expiries, and a put can be a hedge on a share position rather than a bearish bet. For convertible notes the share columns hold principal in dollars.</p>`;
+  }else if(tab==='thoughts'){
+    const l=thoughts.filter(x=>x.ticker===s.ticker).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    body=(l.length?`<div class="panel" style="margin-top:0">${l.map(x=>thoughtHtml(x,false)).join('')}</div>`:'<p class="empty">No published thoughts on this stock yet.</p>')+`<p class="sm">Public takes, shown on the website. <a href="#thoughts" id="towrite">Write one</a>.</p>`;
   }else if(tab==='tells'){
     const fs=sig?.filings[s.ticker]||[];const o=sig?.options[s.ticker];const fl=flags(s);
     body=`${fl.length?`<div class="flags" style="margin-bottom:14px">${fl.map(x=>`<span class="flag">${esc(x.t)}</span>`).join('')}</div>`:'<p class="empty">No takeover tells flagged right now.</p>'}
@@ -317,10 +345,10 @@ function renderCal(){
     h+=`<div class="ci${x.pd?' pd':''}"><div><button class="tkb" data-go="${esc(x.t)}">${esc(x.t)}</button></div><div>${x.pd?'<span class="pdb">PDUFA</span> ':''}${esc(x.event)} <span class="sm">· ${esc(/^\d{4}-/.test(x.timing||'')?fdate(x.timing,x.exact):x.timing)} · ${esc(x.drug)}</span>${x.guess?' <span class="guess">estimate</span>':''}</div></div>`}
   $('cal').innerHTML=h||'<p class="empty">Nothing matches.</p>';
 }
-function showView(){const v=['stocks','funds','catalysts'].includes(location.hash.slice(1))?location.hash.slice(1):'stocks';
+function showView(){const v=['stocks','funds','catalysts','thoughts'].includes(location.hash.slice(1))?location.hash.slice(1):'stocks';
   for(const el of document.querySelectorAll('[data-view]'))el.hidden=el.dataset.view!==v;
   for(const a of document.querySelectorAll('.side a[data-v]'))a.toggleAttribute('aria-current',a.dataset.v===v),a.dataset.v===v&&a.setAttribute('aria-current','page')}
-addEventListener('hashchange',()=>{showView();scrollTo(0,0)});showView();
+addEventListener('hashchange',()=>{showView();renderSide();scrollTo(0,0)});showView();
 function renderAll(){renderGrid();renderDetail();renderFunds()}
 function setStatus(){
   const m={db:'Pins and notes are saved to your account and follow you across devices.',local:'Pins and notes are saved in this browser only.',loading:'Connecting to your saved notes…'}[mode];
@@ -349,6 +377,14 @@ $('q').addEventListener('change',()=>{const v=$('q').value.trim();if(stocks().so
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('btTheme',t)}catch{};for(const b of document.querySelectorAll('[data-th]'))b.setAttribute('aria-pressed',b.dataset.th===t)}
 {const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');for(const b of document.querySelectorAll('[data-th]'))b.setAttribute('aria-pressed',b.dataset.th===cur)}
 document.querySelector('.theme').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(b)setTheme(b.dataset.th)});
+$('tsel').addEventListener('change',renderThoughts);
+$('tlist').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goStock(b.dataset.go)});
+$('detw').addEventListener('click',e=>{if(e.target.id==='towrite'){$('twrite').open=true;$('tt').value=sel;setTimeout(()=>$('twrite').scrollIntoView(),80)}});
+$('tform').addEventListener('submit',e=>{e.preventDefault();const entry={ticker:$('tt').value,date:today(),stance:$('ts').value,title:$('th').value.trim(),body:$('tb').value.trim()};
+  $('tjson').textContent=JSON.stringify(entry,null,2);$('tout').hidden=false;$('tmsg').textContent='Ready. Copy it, then add it on GitHub.';
+  try{localStorage.setItem('btThoughtDraft',JSON.stringify(entry))}catch{}});
+$('tcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('tjson').textContent);$('tcopy').textContent='Copied'}catch{$('tcopy').textContent='Select the text above and copy it'}setTimeout(()=>$('tcopy').textContent='Copy entry',2500)});
+try{const d=JSON.parse(localStorage.getItem('btThoughtDraft')||'null');if(d){$('th').value=d.title||'';$('tb').value=d.body||'';$('ts').value=d.stance||'bull'}}catch{}
 $('cal').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goStock(b.dataset.go)});
 $('csel').addEventListener('change',renderCal);$('ctyp').addEventListener('change',renderCal);
 $('fsel').addEventListener('change',e=>{fund=e.target.value;renderFunds()});$('fflt').addEventListener('change',renderFunds);
@@ -364,6 +400,7 @@ async function connect(){
     ()=>{clearTimeout(to);if(mode==='loading'){mode='local';state=load();setStatus();renderAll()}});
 }
 
+fetch('data/thoughts.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{thoughts=Array.isArray(j)?j:[];renderThoughts();if(tab==='thoughts')renderDetail()}).catch(()=>{});
 fetch('data/signals.json').then(r=>r.json()).then(j=>{sig=j;renderGrid();renderTells();if(tab==='tells')renderDetail()}).catch(()=>{renderTells()});
 Promise.all([fetch('data/prices.json').then(r=>r.json()),fetch('data/trials.json').then(r=>r.json()),fetch('data/holdings.csv').then(r=>r.text())]).then(([p,t,csv])=>{
   prices=p.stocks;window._asof=p.as_of;for(const c of t.companies)trials[c.ticker]=c;
@@ -371,7 +408,7 @@ Promise.all([fetch('data/prices.json').then(r=>r.json()),fetch('data/trials.json
   holds=rows.map(r=>{const v=r.split(','),o={};keys.forEach((k,i)=>o[k]=/^(val|sh)_/.test(k)?+v[i]||0:v[i]);if(!o.putcall&&/[A-Z]/.test(String(o.cusip||'').slice(6,8)))o.putcall='Convertible';return o});
   const funds=[...new Set(holds.map(h=>h.fund))];$('fsel').innerHTML=funds.map(f=>`<option>${esc(f)}</option>`).join('');fund=funds[0];
   $('csel').innerHTML='<option value="">All stocks</option>'+t.companies.map(c=>`<option>${esc(c.ticker)}</option>`).join('');
-  sel=prices[0]?.ticker;setStatus();renderAll();renderCal();if(sig)renderTells();
+  sel=prices[0]?.ticker;setStatus();renderAll();renderThoughts();renderCal();if(sig)renderTells();
   $('stamp').innerHTML=`Prices ${esc(p.as_of)} (delayed)<br>13F baseline Q3 2026<br>Source: SEC EDGAR`;
   $('foot').textContent=`Prices: ${p.source} 13F data: SEC EDGAR, quarters ending Jun 30 and Sep 30, 2026. Trials: briefing as of ${t.as_of}. Prices are delayed snapshots, not live quotes. Not investment advice.`;
   connect();

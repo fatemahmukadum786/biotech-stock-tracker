@@ -22,4 +22,5 @@ The site is static (no build step). `.nojekyll` tells Pages to serve files as th
 2. After a minute the site is at `https://<user>.github.io/biotech-stock-tracker/`.
 
 GitHub Pages for a private repository needs a paid plan (GitHub Pro or Team). Either way, the published site itself is public.
+Public thoughts live in `data/thoughts.json` (newest first is not required; the page sorts by date). Use the "Write a thought" form on the Thoughts board to format an entry, then add it to that file on GitHub.
 On the Pages site, pins and notes are saved in your browser only (localStorage); they are never written to the repo.
