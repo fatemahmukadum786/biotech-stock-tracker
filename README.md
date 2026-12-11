@@ -1,6 +1,8 @@
-# 🍪 Biotech Bites
+<p align="center"><img src="logo.svg" width="120" alt="Biotech Bites logo: a bitten chocolate-chip cookie"></p>
 
-**Live site:** https://fatemahmukadum786.github.io/biotech-stock-tracker/
+<h1 align="center">Biotech Bites</h1>
+
+<p align="center"><b><a href="https://fatemahmukadum786.github.io/biotech-stock-tracker/">Open the live site</a></b></p>
 
 A biotech watchlist in bite-size pieces: prices, the science behind each drug, FDA dates, what specialist hedge funds are doing, and signs a company could be bought.
 
@@ -257,6 +259,7 @@ Each entry in `data/thoughts.json` looks like this:
 | `data/holdings.csv` | 13F positions for RTW, Commodore and Millennium, Q3 vs Q2 2026. |
 | `data/signals.json` | 13D/13G filings from SEC EDGAR and an option-volume snapshot. |
 | `data/thoughts.json` | Published thoughts. |
+| `logo.svg` | The bitten-cookie logo, also the site's favicon. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
 
 ## Data sources and limits
