@@ -11,18 +11,18 @@ A biotech watchlist in bite-size pieces: prices, the science behind each drug, F
 <!-- stocks:start -->
 | Ticker | Company | Sector | Price | Next FDA decision | Why it's on the list |
 |---|---|---|---:|---|---|
-| **KYMR** | Kymera Therapeutics | Immunology | $164.24 (+0.1%) | — | Oral protein degraders for immunology. KT-621 (STAT6) hit all Phase 2b goals in eczema on Nov 23. |
-| **QURE** | uniQure | Gene therapy | $21.84 (−1.4%) | PDUFA May 1, 2027 (AMT-130) | Gene therapy. AMT-130 for Huntington's is under FDA Priority Review, PDUFA May 1, 2027. |
-| **SNY** | Sanofi (ADR) | Big pharma | $52.60 (−2.5%) | — | Big pharma leaning on Dupixent until 2031; amlitelimab shelved, tolebrutinib rejected. Partners with Kymera on IRAK4. |
-| **MRNA** | Moderna | mRNA / oncology | $251.24 (−2.8%) | — | Up ~8x this year on the Phase 3 melanoma win for its personalized cancer vaccine with Merck. |
-| **ARGX** | argenx | Immunology | $1,157.96 (−2.8%) | PDUFA Feb 2027 (Vyvgart / Vyvgart Hytrulo) | The FcRn immunology leader: Vyvgart sold $1.7B in Q3 2026 (+54%). Held by RTW and Millennium. |
-| **SYRE** | Spyre Therapeutics | Immunology | $99.38 (−2.3%) | — | Long-acting antibodies (α4β7, TL1A, IL-23) and combinations for IBD and rheumatology. Held by all three funds. |
-| **VRDN** | Viridian Therapeutics | Immunology | $38.51 (+0.0%) | — | Thyroid eye disease: Lumvoa approved June 2026, $24.7M first-quarter sales. RTW opened a new position in Q3. |
-| **IMVT** | Immunovant | Immunology | $34.64 (−1.9%) | — | Next-generation FcRn blocker IMVT-1402 across autoimmune diseases; Graves' and myasthenia gravis data in 2027. |
-| **RXRX** | Recursion Pharmaceuticals | AI / computational | $3.00 (−3.8%) | — | AI-native drug discovery with Sanofi and Roche partnerships. First positive Phase 2 data (REC-4881 in FAP). |
+| **KYMR** | Kymera Therapeutics | Immunology | $161.57 (+1.5%) | — | Oral protein degraders for immunology. KT-621 (STAT6) hit all Phase 2b goals in eczema on Nov 23. |
+| **QURE** | uniQure | Gene therapy | $20.94 (−0.5%) | PDUFA May 1, 2027 (AMT-130) | Gene therapy. AMT-130 for Huntington's is under FDA Priority Review, PDUFA May 1, 2027. |
+| **SNY** | Sanofi (ADR) | Big pharma | $53.05 (+1.6%) | — | Big pharma leaning on Dupixent until 2031; amlitelimab shelved, tolebrutinib rejected. Partners with Kymera on IRAK4. |
+| **MRNA** | Moderna | mRNA / oncology | $236.27 (−5.6%) | — | Up ~8x this year on the Phase 3 melanoma win for its personalized cancer vaccine with Merck. |
+| **ARGX** | argenx | Immunology | $1,161.56 (+1.4%) | PDUFA Feb 2027 (Vyvgart / Vyvgart Hytrulo) | The FcRn immunology leader: Vyvgart sold $1.7B in Q3 2026 (+54%). Held by RTW and Millennium. |
+| **SYRE** | Spyre Therapeutics | Immunology | $100.73 (+1.9%) | — | Long-acting antibodies (α4β7, TL1A, IL-23) and combinations for IBD and rheumatology. Held by all three funds. |
+| **VRDN** | Viridian Therapeutics | Immunology | $39.69 (+3.0%) | — | Thyroid eye disease: Lumvoa approved June 2026, $24.7M first-quarter sales. RTW opened a new position in Q3. |
+| **IMVT** | Immunovant | Immunology | $34.70 (+3.0%) | — | Next-generation FcRn blocker IMVT-1402 across autoimmune diseases; Graves' and myasthenia gravis data in 2027. |
+| **RXRX** | Recursion Pharmaceuticals | AI / computational | $2.83 (+0.0%) | — | AI-native drug discovery with Sanofi and Roche partnerships. First positive Phase 2 data (REC-4881 in FAP). |
 | **SDGR** | Schrödinger | AI / computational | $23.66 (+0.0%) | PDUFA Mar 2027 (Zasocitinib (Takeda; co-invented by Schrödinger and Nimbus)) | Physics-based computational chemistry software plus its own pipeline. Co-invented Takeda's TYK2 pill zasocitinib, now under FDA review. |
 
-_Prices are delayed snapshots as of 2026-12-10._
+_Prices are delayed snapshots as of 2026-12-11._
 <!-- stocks:end -->
 
 ## Catalyst calendar
@@ -217,6 +217,17 @@ You can pin stocks to keep them first, filter by sector or by "With takeover tel
 - **Takeover tells:** a table across the watchlist covering 13D stakes, specialist 5%+ holders, RTW/Commodore buying in names under $10B, and unusual option volume.
 - **Specialist moves:** RTW's and Commodore's biggest new or added positions across everything they hold.
 
+**Valuation page.** Pick a stock and work out whether it is under- or overpriced. Every slider is an assumption you can move, and the charts update as you drag:
+- **Market price vs your model:** implied price per share, with upside or downside, plus a football-field chart (52-week range, analyst target, your model).
+- **rNPV:** for each drug, chance of approval (benchmarked by phase), peak sales, launch year and discount rate. There's also a stacked chart of risk-adjusted revenue.
+- **DCF** for companies that already sell drugs (Sanofi, argenx), with a value bridge from each piece to equity value.
+- **Sensitivity table, comps** (EV ÷ forward sales), **cash and dilution, short interest, analyst targets, fund holders**, plus recent readouts and news.
+- **What the market believes:** solves for the peak sales or discount rate that the current price implies.
+- **Build your thesis:** variant view, the binary bet on the lead drug (value if it works vs fails), a 15% long / 20% short return hurdle, four investing lenses, kill conditions, and a write-up you can copy or save to your private notes.
+- **Learn:** short explainers on what goes into a biotech stock price.
+
+Assumptions and thesis text are saved only in your browser. The thesis structure borrows ideas (not code) from [TickerToThesis](https://github.com/jasonfdg/TickerToThesis).
+
 **Catalysts page.** Trial readouts, filings and PDUFA dates by quarter, with PDUFA dates highlighted. You can filter to one stock or to PDUFA dates only.
 
 **Thoughts page.** Public, read-only takes on the watchlist, newest first, each tagged bullish, bearish or watching.
@@ -259,6 +270,8 @@ Each entry in `data/thoughts.json` looks like this:
 | `data/holdings.csv` | 13F positions for RTW, Commodore and Millennium, Q3 vs Q2 2026. |
 | `data/signals.json` | 13D/13G filings from SEC EDGAR and an option-volume snapshot. |
 | `data/thoughts.json` | Published thoughts. |
+| `valuation.js` | The Valuation page: rNPV and DCF models, charts and thesis builder. |
+| `data/valuation.json` | Per-stock valuation inputs: market cap, EV, analyst targets, short interest, pipeline assumptions, news, sources. |
 | `logo.svg` | The bitten-cookie logo, also the site's favicon. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
 

@@ -1,0 +1,665 @@
+{
+ "as_of": "2026-12-11",
+ "sources": {
+  "market": "Price, market cap and enterprise value: pro.stockalarm.io quote pages, Dec 10-11, 2026. Net cash = market cap minus enterprise value.",
+  "analysts": "Average analyst target, rating, short interest and beta: stockanalysis.com statistics pages (dates shown per stock; some are from October).",
+  "pos": "Default probabilities of success: BIO / Informa / QLS, Clinical Development Success Rates 2011-2020 (likelihood of approval from each phase, all diseases).",
+  "assumptions": "Peak sales, launch years, margins, costs and DCF inputs are Claude's starting assumptions for learning, not forecasts. Change them."
+ },
+ "defaults": {
+  "discount_rnpv": 0.11,
+  "margin_own": 0.45,
+  "tax": 0.0,
+  "horizon": 2050,
+  "base_year": 2026
+ },
+ "pos_benchmarks": {
+  "Phase 1": 0.079,
+  "Phase 2": 0.151,
+  "Phase 3": 0.524,
+  "Filed": 0.906
+ },
+ "stocks": {
+  "KYMR": {
+   "price": 161.57,
+   "prev": 159.17,
+   "mcap": 13.77,
+   "ev": 12.88,
+   "fwd_rev": 0.0455,
+   "target": 139.32,
+   "target_n": 24,
+   "target_date": "2026-10-09",
+   "rating": "Strong Buy",
+   "short": 15.95,
+   "short_date": "2026-10-09",
+   "beta": 1.98,
+   "model": "rnpv",
+   "assets": [
+    {
+     "name": "KT-621 (STAT6 degrader)",
+     "indication": "Atopic dermatitis, asthma",
+     "phase": "Phase 2",
+     "pos": 0.45,
+     "pos_benchmark": 0.151,
+     "peak_b": 8.0,
+     "launch": 2030,
+     "years_to_peak": 6,
+     "loe": 2042,
+     "econ": "own",
+     "dev_cost_b": 1.2,
+     "note": "Phase 2 is done and positive, so the relevant benchmark is the Phase 3 one (52%), trimmed to 45% because no oral degrader has been approved yet. Dupixent, which hits the same pathway, sells over $14B a year."
+    },
+    {
+     "name": "KT-579 (IRF5 degrader)",
+     "indication": "Lupus",
+     "phase": "Phase 1",
+     "pos": 0.079,
+     "pos_benchmark": 0.079,
+     "peak_b": 2.0,
+     "launch": 2032,
+     "years_to_peak": 6,
+     "loe": 2044,
+     "econ": "own",
+     "dev_cost_b": 0.4
+    },
+    {
+     "name": "KT-485 / SAR447971 (IRAK4)",
+     "indication": "Hidradenitis suppurativa (Sanofi)",
+     "phase": "Phase 1",
+     "pos": 0.079,
+     "pos_benchmark": 0.079,
+     "peak_b": 1.5,
+     "launch": 2032,
+     "years_to_peak": 6,
+     "loe": 2044,
+     "econ": "royalty",
+     "dev_cost_b": 0,
+     "royalty": 0.1
+    }
+   ],
+   "news": [
+    {
+     "date": "2026-11-30",
+     "title": "Baker Bros. amends 13D at 13.0% after the stock offering",
+     "url": "https://www.sec.gov/Archives/edgar/data/1815442/000110465926132873/"
+    },
+    {
+     "date": "2026-11-23",
+     "title": "KT-621 hits all goals in the BROADEN2 Phase 2b eczema trial; company sells new shares",
+     "url": "https://www.dermatologytimes.com/view/oral-stat6-degrader-kt-621-meets-phase-2b-goals-atopic-dermatitis"
+    },
+    {
+     "date": "2026-12-02",
+     "title": "Stock up ~156% in a year on KT-621",
+     "url": "https://www.trefis.com/stock/kymr/articles/630552/what-should-you-have-noticed-before-kymera-stock-s-run/2026-12-02"
+    }
+   ]
+  },
+  "QURE": {
+   "price": 20.94,
+   "prev": 21.05,
+   "mcap": 1.47,
+   "ev": 0.868,
+   "fwd_rev": 0.111,
+   "target": 58.14,
+   "target_n": 13,
+   "target_date": "2026-11-28",
+   "rating": "Strong Buy",
+   "short": 14.19,
+   "short_date": "2026-11-28",
+   "beta": 1.13,
+   "model": "rnpv",
+   "assets": [
+    {
+     "name": "AMT-130",
+     "indication": "Huntington's disease",
+     "phase": "Filed",
+     "pos": 0.6,
+     "pos_benchmark": 0.906,
+     "peak_b": 1.5,
+     "launch": 2027,
+     "years_to_peak": 5,
+     "loe": 2039,
+     "econ": "own",
+     "dev_cost_b": 0.15,
+     "note": "Benchmark for a filed drug is 91%; cut to 60% because approval rests on 12 patients vs an external control and the 48-month motor score missed significance."
+    },
+    {
+     "name": "AMT-260",
+     "indication": "Temporal lobe epilepsy",
+     "phase": "Phase 1",
+     "pos": 0.079,
+     "pos_benchmark": 0.079,
+     "peak_b": 0.8,
+     "launch": 2031,
+     "years_to_peak": 6,
+     "loe": 2043,
+     "econ": "own",
+     "dev_cost_b": 0.25
+    },
+    {
+     "name": "AMT-191",
+     "indication": "Fabry disease",
+     "phase": "Phase 1",
+     "pos": 0.079,
+     "pos_benchmark": 0.079,
+     "peak_b": 0.5,
+     "launch": 2031,
+     "years_to_peak": 6,
+     "loe": 2043,
+     "econ": "own",
+     "dev_cost_b": 0.2
+    }
+   ],
+   "news": [
+    {
+     "date": "2026-11-02",
+     "title": "FDA accepts AMT-130 filing with Priority Review; PDUFA May 1, 2027",
+     "url": "https://www.neurologylive.com/view/fda-grants-priority-review-to-huntington-disease-gene-therapy-bla"
+    },
+    {
+     "date": "2026-11",
+     "title": "Q3: 48-month data show 61% slowing on TFC, motor score not significant",
+     "url": "https://finviz.com/news/415282/uniqure-announces-third-quarter-2026-financial-results-and-provides-company-update"
+    }
+   ]
+  },
+  "SNY": {
+   "price": 53.05,
+   "prev": 52.22,
+   "mcap": 127.37,
+   "ev": 142.74,
+   "fwd_rev": 57.9,
+   "target": 54.92,
+   "target_n": 11,
+   "target_date": "2026-11-22",
+   "rating": "Buy",
+   "short": 1.14,
+   "short_date": "2026-11-22",
+   "beta": 0.26,
+   "fcf_ttm": 10.94,
+   "rev_ttm": 57.89,
+   "model": "dcf",
+   "dcf": {
+    "rev1": 57.9,
+    "g1": 0.04,
+    "g2": -0.01,
+    "margin_now": 0.19,
+    "margin_target": 0.16,
+    "wacc": 0.075,
+    "tg": 0.01,
+    "note": "Dupixent loses exclusivity in 2031, so growth flattens in years 6-10 and margin eases."
+   },
+   "assets": [
+    {
+     "name": "Duvakitug (TL1A, with Teva)",
+     "indication": "Ulcerative colitis, Crohn's",
+     "phase": "Phase 3",
+     "pos": 0.524,
+     "pos_benchmark": 0.524,
+     "peak_b": 4.0,
+     "launch": 2029,
+     "years_to_peak": 6,
+     "loe": 2041,
+     "econ": "own",
+     "dev_cost_b": 0.6,
+     "note": "Shared with Teva; peak is Sanofi's share.",
+     "addon": true
+    },
+    {
+     "name": "Riliprubart (C1s)",
+     "indication": "CIDP",
+     "phase": "Phase 3",
+     "pos": 0.524,
+     "pos_benchmark": 0.524,
+     "peak_b": 1.0,
+     "launch": 2028,
+     "years_to_peak": 6,
+     "loe": 2040,
+     "econ": "own",
+     "dev_cost_b": 0.2,
+     "addon": true
+    }
+   ],
+   "news": [
+    {
+     "date": "2026-10-30",
+     "title": "Q3 2026: double-digit sales and EPS growth; guidance raised",
+     "url": "https://www.sanofi.com/en/media-room/press-releases/2026/2026-10-30-06-30-00-3392028"
+    },
+    {
+     "date": "2026-07-24",
+     "title": "Amlitelimab shelved in eczema after benefit-risk review",
+     "url": null
+    },
+    {
+     "date": "2025-12-24",
+     "title": "FDA rejects tolebrutinib for progressive MS",
+     "url": null
+    }
+   ]
+  },
+  "MRNA": {
+   "price": 236.27,
+   "prev": 250.36,
+   "mcap": 95.71,
+   "ev": 94.72,
+   "fwd_rev": 2.65,
+   "target": 166.37,
+   "target_n": 23,
+   "target_date": "2026-12-05",
+   "rating": "Hold",
+   "short": 8.7,
+   "short_date": "2026-12-05",
+   "beta": 1.12,
+   "rev_ttm": 2.53,
+   "fcf_ttm": -1.97,
+   "model": "dcf",
+   "dcf": {
+    "rev1": 2.65,
+    "g1": 0.2,
+    "g2": 0.08,
+    "margin_now": -0.7,
+    "margin_target": 0.25,
+    "wacc": 0.1,
+    "tg": 0.02,
+    "note": "Respiratory vaccines only; the cancer vaccine is valued separately below."
+   },
+   "assets": [
+    {
+     "name": "Intismeran autogene (with Merck)",
+     "indication": "Adjuvant melanoma, then NSCLC and others",
+     "phase": "Phase 3",
+     "pos": 0.85,
+     "pos_benchmark": 0.524,
+     "peak_b": 12.0,
+     "launch": 2027,
+     "years_to_peak": 7,
+     "loe": 2039,
+     "econ": "royalty",
+     "dev_cost_b": 1.5,
+     "royalty": 0.25,
+     "note": "Positive Phase 3 in melanoma, so PoS is raised from the 52% Phase 3 benchmark to 85%. Profits are split 50/50 with Merck; the 25% stands for Moderna's after-tax share of sales.",
+     "addon": true
+    },
+    {
+     "name": "mRNA-3927",
+     "indication": "Propionic acidemia",
+     "phase": "Phase 3",
+     "pos": 0.524,
+     "pos_benchmark": 0.524,
+     "peak_b": 0.3,
+     "launch": 2028,
+     "years_to_peak": 6,
+     "loe": 2040,
+     "econ": "own",
+     "dev_cost_b": 0.05,
+     "addon": true
+    }
+   ],
+   "news": [
+    {
+     "date": "2026-12-12",
+     "title": "mRNA-2808 myeloma data in an ASH oral session",
+     "url": null
+    },
+    {
+     "date": "2026-12-03",
+     "title": "Stock went from $29 to $252 in 11 months; analysts' average target is far below",
+     "url": "https://247wallst.com/investing/2026/12/03/moderna-stock-went-from-29-to-252-in-11-months-should-you-sell/"
+    },
+    {
+     "date": "2026-10",
+     "title": "INTerpath-001: 42% lower risk of recurrence or death (ESMO, NEJM)",
+     "url": null
+    }
+   ]
+  },
+  "ARGX": {
+   "price": 1161.56,
+   "prev": 1145.47,
+   "mcap": 73.14,
+   "ev": 68.0,
+   "fwd_rev": 8.11,
+   "target": 1143.95,
+   "target_n": 23,
+   "target_date": "2026-10-26",
+   "rating": "Buy",
+   "short": 2.16,
+   "short_date": "2026-10-26",
+   "beta": -0.04,
+   "rev_ttm": 5.92,
+   "fcf_ttm": 0.97,
+   "model": "dcf",
+   "dcf": {
+    "rev1": 8.11,
+    "g1": 0.15,
+    "g2": 0.05,
+    "margin_now": 0.16,
+    "margin_target": 0.38,
+    "wacc": 0.09,
+    "tg": 0.025,
+    "note": "Vyvgart across gMG, CIDP and new indications."
+   },
+   "assets": [
+    {
+     "name": "Empasiprubart (C2)",
+     "indication": "MMN, CIDP",
+     "phase": "Phase 3",
+     "pos": 0.524,
+     "pos_benchmark": 0.524,
+     "peak_b": 2.0,
+     "launch": 2028,
+     "years_to_peak": 6,
+     "loe": 2040,
+     "econ": "own",
+     "dev_cost_b": 0.5,
+     "addon": true
+    }
+   ],
+   "news": [
+    {
+     "date": "2026-10-22",
+     "title": "Q3: Vyvgart sales $1.7B (+54%); pediatric gMG PDUFA Feb 2027",
+     "url": "https://chemxplore.com/news/argenx-third-quarter-2026-financial-results"
+    },
+    {
+     "date": "2026-12",
+     "title": "EMPASSION Phase 3 (MMN) topline expected this month",
+     "url": null
+    }
+   ]
+  },
+  "SYRE": {
+   "price": 100.73,
+   "prev": 98.85,
+   "mcap": 9.57,
+   "ev": 8.65,
+   "fwd_rev": 0.0,
+   "target": 120.21,
+   "target_n": 17,
+   "target_date": "2026-10-07",
+   "rating": "Strong Buy",
+   "short": 15.61,
+   "short_date": "2026-10-07",
+   "beta": 3.11,
+   "model": "rnpv",
+   "assets": [
+    {
+     "name": "SPY001/002/003 and combinations",
+     "indication": "Ulcerative colitis, Crohn's",
+     "phase": "Phase 2",
+     "pos": 0.25,
+     "pos_benchmark": 0.151,
+     "peak_b": 8.0,
+     "launch": 2031,
+     "years_to_peak": 6,
+     "loe": 2043,
+     "econ": "own",
+     "dev_cost_b": 1.5,
+     "note": "Raised from the 15% Phase 2 benchmark to 25% because all three targets are proven in IBD; the open question is whether combinations beat single drugs."
+    },
+    {
+     "name": "SPY072 and combinations",
+     "indication": "Psoriatic arthritis, axSpA, HS",
+     "phase": "Phase 2",
+     "pos": 0.151,
+     "pos_benchmark": 0.151,
+     "peak_b": 2.0,
+     "launch": 2032,
+     "years_to_peak": 6,
+     "loe": 2044,
+     "econ": "own",
+     "dev_cost_b": 0.6
+    }
+   ],
+   "news": [
+    {
+     "date": "2026-10-09",
+     "title": "Fairmount 13D at 9.99%",
+     "url": "https://www.sec.gov/Archives/edgar/data/1636282/000110465926115087/"
+    },
+    {
+     "date": "2026-09-08",
+     "title": "SKYLINE Part A: SPY003 cuts histologic inflammation 10 points",
+     "url": "https://www.sec.gov/Archives/edgar/data/1636282/0001636282-26-000113.txt"
+    }
+   ]
+  },
+  "VRDN": {
+   "price": 39.69,
+   "prev": 38.54,
+   "mcap": 4.5,
+   "ev": 3.89,
+   "fwd_rev": 0.31,
+   "target": 36.2,
+   "target_n": 17,
+   "target_date": "2026-10-26",
+   "rating": "Strong Buy",
+   "short": 17.83,
+   "short_date": "2026-10-26",
+   "beta": 1.1,
+   "rev_ttm": 0.025,
+   "model": "dcf",
+   "dcf": {
+    "rev1": 0.31,
+    "g1": 0.45,
+    "g2": 0.06,
+    "margin_now": -1.0,
+    "margin_target": 0.4,
+    "wacc": 0.1,
+    "tg": 0.02,
+    "note": "Lumvoa launch, with elegrobart treated as part of the same franchise."
+   },
+   "assets": [
+    {
+     "name": "VRDN-008 / FcRn portfolio",
+     "indication": "Autoimmune",
+     "phase": "Phase 1",
+     "pos": 0.079,
+     "pos_benchmark": 0.079,
+     "peak_b": 1.5,
+     "launch": 2032,
+     "years_to_peak": 6,
+     "loe": 2044,
+     "econ": "own",
+     "dev_cost_b": 0.4,
+     "addon": true
+    }
+   ],
+   "news": [
+    {
+     "date": "2026-11",
+     "title": "Q3: $24.7M first launch quarter for Lumvoa; elegrobart BLA in Q1 2027",
+     "url": "https://biospace.com/press-releases/viridian-therapeutics-reports-third-quarter-2026-financial-results-and-highlights-recent-business-progress"
+    },
+    {
+     "date": "2026-06-29",
+     "title": "FDA approves Lumvoa for thyroid eye disease",
+     "url": "https://www.hcplive.com/view/fda-approves-veligrotug-vvze-thyroid-eye-disease"
+    }
+   ]
+  },
+  "IMVT": {
+   "price": 34.7,
+   "prev": 33.69,
+   "mcap": 7.22,
+   "ev": 6.5,
+   "fwd_rev": 0.0,
+   "target": 48.63,
+   "target_n": 17,
+   "target_date": "2026-12-11",
+   "rating": "Buy",
+   "short": null,
+   "short_date": null,
+   "beta": 0.84,
+   "model": "rnpv",
+   "assets": [
+    {
+     "name": "IMVT-1402",
+     "indication": "Graves' disease",
+     "phase": "Phase 3",
+     "pos": 0.524,
+     "pos_benchmark": 0.524,
+     "peak_b": 3.0,
+     "launch": 2028,
+     "years_to_peak": 6,
+     "loe": 2040,
+     "econ": "own",
+     "dev_cost_b": 0.5
+    },
+    {
+     "name": "IMVT-1402",
+     "indication": "Myasthenia gravis, CIDP, RA",
+     "phase": "Phase 3",
+     "pos": 0.45,
+     "pos_benchmark": 0.524,
+     "peak_b": 3.0,
+     "launch": 2029,
+     "years_to_peak": 6,
+     "loe": 2041,
+     "econ": "own",
+     "dev_cost_b": 0.6,
+     "note": "RA data were mixed (only the high dose worked), so a little below the 52% benchmark."
+    }
+   ],
+   "news": [
+    {
+     "date": "2026-11",
+     "title": "D2T RA: 600 mg met the primary goal, 300 mg did not",
+     "url": "https://finviz.com/news/418908/immunovant-provides-corporate-updates-and-reports-financial-results-for-the-quarter-ended-september-30-2026"
+    },
+    {
+     "date": "2025-12-12",
+     "title": "Roivant raises its stake to 55.9%",
+     "url": "https://www.sec.gov/Archives/edgar/data/1764013/000114036125045411/"
+    }
+   ]
+  },
+  "RXRX": {
+   "price": 2.83,
+   "prev": 2.83,
+   "mcap": 1.76,
+   "ev": 1.29,
+   "fwd_rev": 0.044,
+   "target": 7.32,
+   "target_n": 7,
+   "target_date": "2026-10-27",
+   "rating": "Buy",
+   "short": 27.19,
+   "short_date": "2026-10-27",
+   "beta": 1.03,
+   "model": "rnpv",
+   "assets": [
+    {
+     "name": "REC-4881 (MEK1/2)",
+     "indication": "Familial adenomatous polyposis",
+     "phase": "Phase 2",
+     "pos": 0.25,
+     "pos_benchmark": 0.151,
+     "peak_b": 0.5,
+     "launch": 2030,
+     "years_to_peak": 6,
+     "loe": 2042,
+     "econ": "own",
+     "dev_cost_b": 0.25,
+     "note": "Raised from 15%: strong Phase 2 signal in a rare disease with no approved drug."
+    },
+    {
+     "name": "REC-1245 (RBM39 degrader)",
+     "indication": "Endometrial and other cancers",
+     "phase": "Phase 1",
+     "pos": 0.079,
+     "pos_benchmark": 0.079,
+     "peak_b": 0.8,
+     "launch": 2032,
+     "years_to_peak": 6,
+     "loe": 2044,
+     "econ": "own",
+     "dev_cost_b": 0.3
+    },
+    {
+     "name": "Partnership milestones (Sanofi, Roche)",
+     "indication": "Platform deals",
+     "phase": "Phase 1",
+     "pos": 0.5,
+     "pos_benchmark": 0.079,
+     "peak_b": 0.25,
+     "launch": 2028,
+     "years_to_peak": 3,
+     "loe": 2040,
+     "econ": "royalty",
+     "dev_cost_b": 0,
+     "royalty": 1.0,
+     "note": "Treated as $250M a year of milestones for three years, half likely to be paid. A rough stand-in for the platform."
+    }
+   ],
+   "news": [
+    {
+     "date": "2026-11-02",
+     "title": "Q3: positive REC-4881 and REC-1245 data; Sanofi options first candidate",
+     "url": "https://finviz.com/news/413647/recursion-reports-third-quarter-2026-financial-results-and-extends-cash-runway-highlights-positive-clinical-data-in-rec-4881-and-rec-1245-sanofi-development-candidate-option-and-appointment-of-fred-hassan-as-chair"
+    },
+    {
+     "date": "2026-10",
+     "title": "Raises ~$187M in a stock offering",
+     "url": null
+    }
+   ]
+  },
+  "SDGR": {
+   "price": 23.66,
+   "prev": 23.66,
+   "mcap": 1.56,
+   "ev": 1.3,
+   "fwd_rev": 0.246,
+   "target": 25.86,
+   "target_n": 7,
+   "target_date": "2026-10-27",
+   "rating": "Buy",
+   "short": 17.67,
+   "short_date": "2026-10-27",
+   "beta": 1.62,
+   "rev_ttm": 0.259,
+   "model": "dcf",
+   "dcf": {
+    "rev1": 0.246,
+    "g1": 0.12,
+    "g2": 0.08,
+    "margin_now": -0.4,
+    "margin_target": 0.2,
+    "wacc": 0.1,
+    "tg": 0.03,
+    "note": "Software plus discovery collaborations."
+   },
+   "assets": [
+    {
+     "name": "SGR-1505 (MALT1)",
+     "indication": "B-cell lymphoma",
+     "phase": "Phase 1",
+     "pos": 0.079,
+     "pos_benchmark": 0.079,
+     "peak_b": 0.6,
+     "launch": 2031,
+     "years_to_peak": 6,
+     "loe": 2043,
+     "econ": "own",
+     "dev_cost_b": 0.2,
+     "addon": true
+    }
+   ],
+   "news": [
+    {
+     "date": "2026-11",
+     "title": "Q3: revenue $64.5M (+19%); guidance raised",
+     "url": "https://biospace.com/press-releases/schrodinger-reports-third-quarter-2026-financial-results"
+    },
+    {
+     "date": "2026-09-14",
+     "title": "Takeda's zasocitinib (co-invented by Schrödinger) gets FDA Priority Review",
+     "url": "https://pharmaphorum.com/news/fda-decide-takedas-psoriasis-blockbuster-hope-q1"
+    }
+   ]
+  }
+ }
+}

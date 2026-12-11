@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biotech Bites</title>
 <link rel="icon" type="image/svg+xml" href="logo.svg?v=2">
-<meta name="claude:search" content="Biotech Bites, an interactive biotech stock tracker with a bitten-cookie logo, laid out as a dashboard with a sidebar: a watchlist with recent prices and 52-week ranges, pins, and private research notes for each stock. Each stock opens clinical trial updates with plain-language science summaries, upcoming catalysts, FDA PDUFA dates, and which hedge funds hold it in shares, puts or calls according to SEC 13F filings, with flags for possible takeover signals such as 13D stakes, specialist fund buying and unusual options activity. Like a hedge fund tracker or stock screener for drug developers.">
+<meta name="claude:search" content="Biotech Bites, an interactive biotech stock tracker with a bitten-cookie logo, laid out as a dashboard with a sidebar: a watchlist with recent prices and 52-week ranges, pins, and private research notes for each stock. Each stock opens clinical trial updates with plain-language science summaries, upcoming catalysts, FDA PDUFA dates, and which hedge funds hold it in shares, puts or calls according to SEC 13F filings, with flags for possible takeover signals such as 13D stakes, specialist fund buying and unusual options activity. A valuation page models each stock with rNPV and DCF sliders, a football-field chart and a sensitivity table. Like a hedge fund tracker or stock screener for drug developers.">
 <meta name="theme-color" content="#0e1320">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -94,6 +94,24 @@ textarea{width:100%;min-height:260px;padding:12px;border-radius:8px;border:1px s
 .ci.pd{background:var(--accbg)}
 .thought{padding:14px;border-bottom:1px solid var(--line)}.thought:last-child{border-bottom:0}.thought p{margin:6px 0;max-width:75ch}
 .stance{font-size:11.5px;font-weight:600;padding:0 7px;border-radius:4px;border:1px solid currentColor;white-space:nowrap}.stance.bull{color:var(--up)}.stance.bear{color:var(--dn)}.stance.watch{color:var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px}
+.kpi{background:var(--card);padding:10px 12px}.kpi b{display:block;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}.kpi span{font-size:12px;color:var(--mute)}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.verdict div{padding:4px 0}.verdict b{display:block;font-size:clamp(24px,3vw,32px);font-variant-numeric:tabular-nums;line-height:1.1}
+.fig{position:relative;min-height:200px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:4px 0}.sl input[type=range]{width:100%;accent-color:var(--acc);min-height:32px;padding:0;border:0;background:none}.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.asset{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}
+.asset .ah{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:baseline}
+.heat td{text-align:center;font-variant-numeric:tabular-nums;font-size:13px;padding:6px}.heat th{text-align:center}
+.learn details{border-bottom:1px solid var(--line);padding:10px 14px}.learn details:last-child{border-bottom:0}.learn summary{cursor:pointer;font-weight:600}.learn p{margin:8px 0 2px;max-width:80ch}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.two2{grid-template-columns:minmax(0,1fr)}}
+.th3{font-size:15px;margin:18px 0 8px}.th3:first-child{margin-top:0}
+.vv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:8px}.vv>div{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.vv p{margin:4px 0 0}
+#vbody textarea{width:100%;height:auto;min-height:0;box-sizing:border-box;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin-top:4px}
+.lens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lens>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.ev{font-size:11px;font-weight:600;padding:0 6px;border-radius:99px;border:1px solid}.ev.f{color:#15803d}.ev.o{color:#2563eb}.ev.e{color:var(--acc)}
+@media(max-width:600px){.vv,.lens{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.verdict{grid-template-columns:minmax(0,1fr)}.sl{grid-template-columns:minmax(0,1fr) 5em}.sl label{grid-column:1/-1}}
 .foot{font-size:12.5px;color:var(--mute);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 #det{scroll-margin-top:70px}
 @media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}
@@ -109,6 +127,7 @@ textarea{width:100%;min-height:260px;padding:12px;border-radius:8px;border:1px s
  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+ <symbol id="i-val" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M17 7H9.5a2.5 2.5 0 0 0 0 5h5a2.5 2.5 0 0 1 0 5H6"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
 </svg>
 <div class="shell">
@@ -118,6 +137,7 @@ textarea{width:100%;min-height:260px;padding:12px;border-radius:8px;border:1px s
   <div class="grp">Board</div>
   <a href="#stocks" data-v="stocks"><svg><use href="#i-stock"/></svg>Stocks</a>
   <a href="#funds" data-v="funds"><svg><use href="#i-fund"/></svg>Funds</a>
+  <a href="#valuation" data-v="valuation"><svg><use href="#i-val"/></svg>Valuation</a>
   <a href="#catalysts" data-v="catalysts"><svg><use href="#i-cal"/></svg>Catalysts</a>
   <a href="#thoughts" data-v="thoughts"><svg><use href="#i-pen"/></svg>Thoughts</a>
   <div class="grp wl">Watchlist</div>
@@ -165,6 +185,13 @@ textarea{width:100%;min-height:260px;padding:12px;border-radius:8px;border:1px s
     <div class="row" style="margin:0"><select id="csel" aria-label="Stock"><option value="">All stocks</option></select><select id="ctyp" aria-label="Type"><option value="">All catalysts</option><option value="pdufa">PDUFA dates only</option></select></div></div>
     <div id="cal"></div></section>
 </div>
+<div data-view="valuation" hidden>
+  <h1><svg><use href="#i-val"/></svg>Valuation</h1>
+  <p class="sub">Pick a stock, then build your own price for it. Start from the assumptions below, change them with the sliders, and see what you have to believe for the stock to be cheap or expensive. Every input is labelled with where it came from.</p>
+  <div class="filt" id="vpick" role="group" aria-label="Pick a stock"></div>
+  <div id="vbody"><p class="empty">Loading valuation data…</p></div>
+</div>
+
 <div data-view="thoughts" hidden>
   <h1><svg><use href="#i-pen"/></svg>Thoughts</h1>
   <p class="sub">Published takes on the watchlist. These are public; private research notes stay in each stock's "My notes" tab and are never posted here.</p>
@@ -346,7 +373,7 @@ function renderCal(){
     h+=`<div class="ci${x.pd?' pd':''}"><div><button class="tkb" data-go="${esc(x.t)}">${esc(x.t)}</button></div><div>${x.pd?'<span class="pdb">PDUFA</span> ':''}${esc(x.event)} <span class="sm">· ${esc(/^\d{4}-/.test(x.timing||'')?fdate(x.timing,x.exact):x.timing)} · ${esc(x.drug)}</span>${x.guess?' <span class="guess">estimate</span>':''}</div></div>`}
   $('cal').innerHTML=h||'<p class="empty">Nothing matches.</p>';
 }
-function showView(){const v=['stocks','funds','catalysts','thoughts'].includes(location.hash.slice(1))?location.hash.slice(1):'stocks';
+function showView(){const v=['stocks','funds','valuation','catalysts','thoughts'].includes(location.hash.slice(1))?location.hash.slice(1):'stocks';
   for(const el of document.querySelectorAll('[data-view]'))el.hidden=el.dataset.view!==v;
   for(const a of document.querySelectorAll('.side a[data-v]'))a.toggleAttribute('aria-current',a.dataset.v===v),a.dataset.v===v&&a.setAttribute('aria-current','page')}
 addEventListener('hashchange',()=>{showView();renderSide();scrollTo(0,0)});showView();
@@ -409,12 +436,14 @@ Promise.all([fetch('data/prices.json').then(r=>r.json()),fetch('data/trials.json
   holds=rows.map(r=>{const v=r.split(','),o={};keys.forEach((k,i)=>o[k]=/^(val|sh)_/.test(k)?+v[i]||0:v[i]);if(!o.putcall&&/[A-Z]/.test(String(o.cusip||'').slice(6,8)))o.putcall='Convertible';return o});
   const funds=[...new Set(holds.map(h=>h.fund))];$('fsel').innerHTML=funds.map(f=>`<option>${esc(f)}</option>`).join('');fund=funds[0];
   $('csel').innerHTML='<option value="">All stocks</option>'+t.companies.map(c=>`<option>${esc(c.ticker)}</option>`).join('');
-  sel=prices[0]?.ticker;setStatus();renderAll();renderThoughts();renderCal();if(sig)renderTells();
+  sel=prices[0]?.ticker;setStatus();renderAll();renderThoughts();
+  window.BT={esc,fmt,fdate,today,flags,stocks,goStock,upd,trials:()=>trials,holds:()=>holds,state:()=>state,sel:()=>sel};document.dispatchEvent(new Event('bt:data'));renderCal();if(sig)renderTells();
   $('stamp').innerHTML=`Prices ${esc(p.as_of)} (delayed)<br>13F baseline Q3 2026<br>Source: SEC EDGAR`;
   $('foot').textContent=`Prices: ${p.source} 13F data: SEC EDGAR, quarters ending Jun 30 and Sep 30, 2026. Trials: briefing as of ${t.as_of}. Prices are delayed snapshots, not live quotes. Not investment advice.`;
   connect();
 }).catch(()=>{$('status').textContent='Could not load the data files. Try reloading the page.'});
 }
 </script>
+<script src="valuation.js"></script>
 </body>
 </html>
